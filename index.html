@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DUNAMIS 두나미스 청년공동체 | 신길교회 (프로토타입 V0.2)</title>
+<title>DUNAMIS 두나미스 청년공동체 | 신길교회 (프로토타입 V0.3)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
@@ -252,7 +252,7 @@ footer .copy{border-top:1px solid #2a2a2a;margin-top:36px;padding-top:20px;font-
 </style>
 </head>
 <body>
-<div class="proto-bar"><b>프로토타입 V0.2</b> · 2026-12-06 주보 내용 기준 · 노란 표시는 수급이 필요한 내용</div>
+<div class="proto-bar"><b>프로토타입 V0.3</b> · 2026-12-06 주보 내용 기준 · 노란 표시는 수급이 필요한 내용</div>
 
 <header class="gnb">
   <div class="wrap">
@@ -705,11 +705,15 @@ function route(){
   mm(false); window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
+// 하위 메뉴: 마우스가 메뉴 영역을 벗어나거나 메뉴를 고르면 닫는다(키보드 탐색은 focus-within으로 유지)
+function closeSub(){const a=document.activeElement;if(a&&a.closest('nav.menu'))a.blur()}
+document.querySelectorAll('nav.menu .grp').forEach(g=>g.addEventListener('mouseleave',closeSub));
+document.querySelectorAll('nav.menu a').forEach(a=>a.addEventListener('click',()=>setTimeout(closeSub,0)));
 function mm(o){document.getElementById('mmenu').classList.toggle('open',o)}
 function openModal(id){document.getElementById(id).classList.add('open')}
 function closeModal(id){document.getElementById(id).classList.remove('open')}
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));closeSub()}});
 
 /* 주간 일정 (12/6 주보 WEEKLY SCHEDULE) */
 const D='청년공동체 새벽예배 5:00AM', E='청년공동체 저녁기도회 7:00PM';
