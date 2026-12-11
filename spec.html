@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>신길교회 청년부 홈페이지 화면설계서 V0.1</title>
+<style>
+:root{--ink:#1a1a1a;--ink2:#444;--mute:#777;--line:#d9d9d9;--soft:#f5f5f5;--pink:#d6407f;--need:#9a6a00;--needbg:#fff3cd}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",Pretendard,sans-serif;color:var(--ink);line-height:1.6;word-break:keep-all;background:#eceff1}
+.doc{max-width:1200px;margin:0 auto;background:#fff;padding:48px 56px 80px}
+h1{font-size:30px;margin:0 0 6px}
+h2{font-size:22px;margin:56px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{font-size:18px;margin:36px 0 10px}
+p{margin:6px 0}
+.meta{color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;white-space:nowrap}
+td.c,th.c{text-align:center}
+.need{display:inline-block;background:var(--needbg);color:var(--need);font-weight:700;font-size:12px;padding:1px 7px;border-radius:4px}
+.toc a{color:var(--ink)}
+.toc li{margin:3px 0}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}
+.map .g{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.map .g b{display:block;background:var(--ink);color:#fff;padding:8px 12px}
+.map .g div{padding:7px 12px;border-top:1px solid var(--line);font-size:14px}
+.map .g div span{color:var(--mute);font-size:12px;margin-left:6px}
+.root{background:var(--ink);color:#fff;border-radius:8px;padding:10px;text-align:center;font-weight:700}
+.screen{border:1px solid var(--line);border-radius:10px;margin:22px 0;overflow:hidden;page-break-inside:avoid}
+.screen .hd{display:flex;gap:12px;align-items:center;background:var(--soft);padding:10px 16px;border-bottom:1px solid var(--line)}
+.screen .hd .id{font-weight:800;color:var(--pink)}
+.screen .hd .nm{font-weight:700}
+.screen .hd .path{margin-left:auto;font-size:13px;color:var(--mute)}
+.screen .bd{display:grid;grid-template-columns:330px 1fr;gap:0}
+.wf{background:#fafafa;border-right:1px solid var(--line);padding:16px}
+.wf .bx{border:1px solid #bbb;background:#fff;border-radius:4px;padding:8px 10px;margin-bottom:6px;font-size:12px;color:#555;position:relative;min-height:30px}
+.wf .bx.dk{background:#555;color:#fff;border-color:#555}
+.wf .bx.tall{min-height:70px}
+.wf .bx .n{position:absolute;top:-8px;left:-8px;width:20px;height:20px;border-radius:50%;background:var(--pink);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.wf .row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wf .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.wf .lbl{font-size:11px;color:var(--mute);margin-bottom:6px}
+.desc{padding:12px 16px}
+.desc table{margin:0}
+.desc td:first-child{width:34px;text-align:center;font-weight:700;color:var(--pink)}
+.desc td.src{width:150px;font-size:13px;color:var(--ink2)}
+.desc td.upd{width:84px;font-size:13px;text-align:center}
+.note{background:var(--soft);border-left:4px solid var(--pink);padding:10px 14px;font-size:14px;margin:10px 0}
+.iss td:nth-child(1){width:60px;text-align:center;font-weight:700}
+.iss td:nth-child(4){width:120px}
+@media print{body{background:#fff}.doc{padding:0}}
+@media (max-width:900px){.doc{padding:24px}.screen .bd{grid-template-columns:1fr}.wf{border-right:0;border-bottom:1px solid var(--line)}.map{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="doc">
+
+<p class="meta">신길교회 두나미스 청년공동체</p>
+<h1>청년부 홈페이지 화면설계서</h1>
+<p class="meta">V0.1 · 2026-12-11 · 기준: 초기 기획안, 2026-12-06 주보 · 함께 보는 파일: 프로토타입 V0.1</p>
+
+<div class="note">기획안의 메뉴 9개에 12월 6일 주보 내용을 넣었습니다. 매주 바뀌는 내용(말씀, 예배 순서, 주간 일정, 소식, 주보)은 관리자가 한 번 입력하면 메인과 해당 화면에 함께 표시됩니다. <span class="need">수급</span> 표시는 주보에 없어 청년부에서 받아야 하는 내용입니다.</div>
+
+<h2>목차</h2>
+<ol class="toc">
+  <li><a href="#s1">개요</a></li>
+  <li><a href="#s2">사이트맵과 메뉴 구성</a></li>
+  <li><a href="#s3">공통 영역</a></li>
+  <li><a href="#s4">화면별 설계 (10개 화면, 팝업 4개)</a></li>
+  <li><a href="#s5">주보 내용과 화면 대응표</a></li>
+  <li><a href="#s6">결정이 필요한 사항</a></li>
+  <li><a href="#s7">변경 이력</a></li>
+</ol>
+
+<h2 id="s1">1. 개요</h2>
+<table>
+  <tr><th>목적</th><td>청년부 소식이 매주 이미지 주보로만 전해져, 처음 온 청년이 예배 시간·셀·사역팀을 한곳에서 찾기 어렵습니다. 홈페이지에서 예배, 공동체 구성, 행사, 주보를 모아 보여 주고 카카오톡 문의로 연결합니다.</td></tr>
+  <tr><th>주 이용자</th><td>① 처음 오는 청년(예배 시간, 새가족 안내, 문의) ② 출석 청년(주보, 일정, 기도제목, 영상) ③ 관리자(행정간사·디벨로퍼 팀: 매주 내용 입력)</td></tr>
+  <tr><th>기준 자료</th><td>청년부 홈페이지 초기 기획안(메뉴 9개) · 2026년 12월 6일 주보 5쪽 · 레퍼런스 뉴송처치(newsongchurch.co.kr)</td></tr>
+  <tr><th>레퍼런스에서 가져온 점</th><td>검정 첫 화면과 큰 영문 글자(DUNAMIS), 다음 예배 안내 배지, 대메뉴 4개(뉴송처치 Watch·Visit·About·Connect), 오른쪽 위 영상·문의 버튼</td></tr>
+  <tr><th>주보에서 가져온 점</th><td>분홍 포인트 색, 섹션 이름(WORSHIP &amp; PRAISE, WEEKLY SCHEDULE, MISSION, DUNA NEWS, Prayers with YOU), 새벽예배 분홍·저녁기도회 파랑 일정 표시</td></tr>
+  <tr><th>지원 환경</th><td>PC(1280px 기준), 태블릿(1024px 이하 메뉴 접힘), 모바일(375px 기준). 웹 접근성: 이미지 대체 글, 키보드로 팝업 닫기(Esc), 명도 대비 확보</td></tr>
+  <tr><th>개인정보 기준</th><td>교역자·멘토단·임원 이름은 공개합니다. 셀리더는 청별 인원만, 군파송은 인원만, 새가족 등록자는 누계만 표시합니다(2026-12-11 결정).</td></tr>
+</table>
+
+<h2 id="s2">2. 사이트맵과 메뉴 구성</h2>
+<p>기획안 메뉴 9개를 이름 그대로 두고, 첫 화면 메뉴는 대메뉴 4개로 줄였습니다(대메뉴 구성은 제안, <a href="#s6">결정 필요 1번</a>).</p>
+<div class="root" style="margin-top:12px">메인 (MAIN)</div>
+<div class="map">
+  <div class="g"><b>소개</b><div>청년공동체 소개 <span>ABT-01 · 기획안 1</span></div><div>구성 <span>ABT-02 · 기획안 2</span></div><div>섬기는 이들 <span>ABT-03 · 기획안 3</span></div></div>
+  <div class="g"><b>예배</b><div>예배 안내 <span>WSP-01 · 기획안 4</span></div><div>주보 <span>WSP-02 · 기획안 7</span></div></div>
+  <div class="g"><b>함께하기</b><div>교육/행사 안내 <span>CON-01 · 기획안 5</span></div><div>사역팀 안내 <span>CON-02 · 기획안 6</span></div><div>문의 <span>CON-03 · 기획안 9</span></div></div>
+  <div class="g"><b>사진/영상</b><div>사진/영상 <span>MED-01 · 기획안 8</span></div></div>
+</div>
+<h3>화면 목록</h3>
+<table>
+  <tr><th>화면 ID</th><th>화면 이름</th><th>기획안 메뉴</th><th>주요 내용</th><th>내용 바뀌는 주기</th></tr>
+  <tr><td>MAIN</td><td>메인</td><td>-</td><td>첫 화면, 이번 주 말씀, 특별 소식, 주간 일정, 소식, 바로가기</td><td>매주</td></tr>
+  <tr><td>ABT-01</td><td>청년공동체 소개</td><td>1. 소개</td><td>공동체 소개, 담임목사, 위치</td><td>연 1회</td></tr>
+  <tr><td>ABT-02</td><td>구성</td><td>2. 구성</td><td>조직도(1-4청, 글로벌셀), 청별 담당 교역자·셀리더 인원</td><td>반기</td></tr>
+  <tr><td>ABT-03</td><td>섬기는 이들</td><td>3. 섬기는 이들</td><td>담임목사, 담당교역자, 멘토단, 임원, 셀리더 인원</td><td>반기</td></tr>
+  <tr><td>WSP-01</td><td>예배 안내</td><td>4. 예배 안내</td><td>예배·기도회 시간, 유튜브 영상, 이번 주 예배 순서, 온라인 헌금</td><td>매주</td></tr>
+  <tr><td>WSP-02</td><td>주보</td><td>7. 주보</td><td>주차별 주보 목록, 쪽 이미지 보기</td><td>매주</td></tr>
+  <tr><td>CON-01</td><td>교육/행사 안내</td><td>5. 교육/행사 안내</td><td>새가족 교육 과정, 정착 현황, 교역자 심방, 행사</td><td>매주</td></tr>
+  <tr><td>CON-02</td><td>사역팀 안내</td><td>6. 사역팀 안내</td><td>5개 사역 9개 팀, 후원 선교지, 군파송 인원</td><td>반기</td></tr>
+  <tr><td>CON-03</td><td>문의</td><td>9. 문의</td><td>카카오톡 채널, 기도제목 보내기, 심방 신청</td><td>고정</td></tr>
+  <tr><td>MED-01</td><td>사진/영상</td><td>8. 사진/영상</td><td>분류별 앨범, 예배 영상</td><td>수시</td></tr>
+  <tr><td>POP-01</td><td>예배 영상 팝업</td><td>-</td><td>유튜브 영상 재생</td><td>-</td></tr>
+  <tr><td>POP-02</td><td>주보 크게 보기 팝업</td><td>-</td><td>쪽 이미지, 이전·다음 쪽</td><td>-</td></tr>
+  <tr><td>POP-03</td><td>소식 상세 팝업</td><td>-</td><td>DUNA NEWS 본문</td><td>-</td></tr>
+  <tr><td>POP-04</td><td>사진 크게 보기 팝업</td><td>-</td><td>앨범 사진 넘겨 보기</td><td>-</td></tr>
+</table>
+
+<h2 id="s3">3. 공통 영역</h2>
+<div class="screen"><div class="hd"><span class="id">COM</span><span class="nm">머리글 · 전체 메뉴 · 바닥글</span><span class="path">모든 화면</span></div>
+<div class="bd"><div class="wf">
+  <div class="lbl">PC</div>
+  <div class="bx dk"><span class="n">1</span>DUNAMIS 로고 · 소개 · 예배 · 함께하기 · 사진/영상 · [예배 영상] [카톡 문의]</div>
+  <div class="bx"><span class="n">2</span>마우스를 올리면 하위 메뉴 펼침</div>
+  <div class="lbl" style="margin-top:12px">모바일</div>
+  <div class="bx dk"><span class="n">3</span>로고 · [카톡 문의] · ☰</div>
+  <div class="bx dk tall"><span class="n">4</span>전체 메뉴(검정 전체 화면): 대메뉴 이름 아래 9개 메뉴</div>
+  <div class="bx dk"><span class="n">5</span>바닥글: 공동체 이름, 교회 주소, 메뉴 바로가기</div>
+</div><div class="desc"><table>
+  <tr><th>#</th><th>항목</th><th>출처</th><th>갱신</th></tr>
+  <tr><td>1</td><td>머리글은 스크롤해도 위에 고정합니다. 현재 화면의 대메뉴는 분홍으로 표시합니다. [예배 영상]은 예배 안내, [카톡 문의]는 문의 화면으로 이동합니다.</td><td class="src">레퍼런스</td><td class="upd">고정</td></tr>
+  <tr><td>2</td><td>하위 메뉴는 기획안 메뉴 이름 그대로 씁니다. 현재 화면은 분홍 바탕으로 표시합니다. 키보드 이동(Tab)으로도 펼칩니다.</td><td class="src">기획안</td><td class="upd">고정</td></tr>
+  <tr><td>3</td><td>1024px 이하에서는 메뉴를 ☰ 버튼으로 접고, [카톡 문의]만 남깁니다.</td><td class="src">제안</td><td class="upd">고정</td></tr>
+  <tr><td>4</td><td>전체 메뉴는 × 버튼이나 메뉴를 누르면 닫힙니다.</td><td class="src">제안</td><td class="upd">고정</td></tr>
+  <tr><td>5</td><td>교회 주소와 지도 링크를 넣습니다. <span class="need">주소 수급</span></td><td class="src">수급</td><td class="upd">고정</td></tr>
+  <tr><td>-</td><td>각 하위 화면은 검정 제목 영역과 같은 대메뉴의 하위 메뉴 탭(예: 청년공동체 소개 · 구성 · 섬기는 이들)을 위에 배치합니다.</td><td class="src">제안</td><td class="upd">고정</td></tr>
+</table></div></div></div>
+
+<h2 id="s4">4. 화면별 설계</h2>
+
+<!-- MAIN -->
+<div class="screen"><div class="hd"><span class="id">MAIN</span><span class="nm">메인</span><span class="path">홈</span></div>
+<div class="bd"><div class="wf">
+  <div class="bx dk tall"><span class="n">1</span>NEXT 배지 · DUNAMIS. (큰 글자) · 한 줄 문구 · [예배 안내] [처음 오셨나요?]</div>
+  <div class="row"><div class="bx tall"><span class="n">2</span>▶ 영상</div><div class="bx tall">이번 주 말씀 제목·본문·설교자</div></div>
+  <div class="bx dk"><span class="n">3</span>SPECIAL NEWS 배너</div>
+  <div class="bx tall"><span class="n">4</span>WEEKLY SCHEDULE: 일-토 7칸 + 매주 고정 일정</div>
+  <div class="row"><div class="bx"><span class="n">5</span>DUNA NEWS 카드 4개</div><div class="bx">→ 소식 상세 팝업</div></div>
+  <div class="bx dk"><span class="n">6</span>바로가기 3개: 주보 · 새가족 · 기도제목</div>
+</div><div class="desc"><table>
+  <tr><th>#</th><th>항목</th><th>출처</th><th>갱신</th></tr>
+  <tr><td>1</td><td>첫 화면 위쪽 작은 표시(NEXT)에 다음 주일 청년예배까지 남은 시간을 보여 줍니다. [처음 오셨나요?]는 교육/행사 안내의 새가족 영역으로 이동합니다. <span class="need">청년예배 시간 수급</span></td><td class="src">레퍼런스, 주보 1쪽</td><td class="upd">고정</td></tr>
+  <tr><td>2</td><td>이번 주 말씀: 「누구와 함께할 것인가?」, 고린도후서 6장 14절-7장 1절(신 p.292), 박지훈 목사. 영상을 누르면 POP-01. 영상은 유튜브 최신 영상을 자동으로 가져옵니다.</td><td class="src">주보 1쪽</td><td class="upd">매주</td></tr>
+  <tr><td>3</td><td>특별 소식 1건을 크게 보여 줍니다. 12/6 기준: 성탄절은 교회 가는 날, 12월 25일(금) 오전 11시, 신길교회 대성전. 관리자가 이미지와 문구를 넣고, 없으면 영역을 숨깁니다.</td><td class="src">주보 2쪽</td><td class="upd">수시</td></tr>
+  <tr><td>4</td><td>새벽예배·오전기도회는 분홍, 저녁기도회는 파랑으로 표시합니다.<br>12/6-12/13: 월-금 새벽예배 5:00, 월·화·목 저녁기도회 7:00, 토 오전기도회 9:00·저녁기도회 7:00.<br>고정 일정: 주일기도회(매 주일 12:50-13:10, 2층 대성전), 청년 전도모임(매주 토 14:00-17:00, 5층 502호).<br>모바일은 2칸씩 줄바꿈합니다.</td><td class="src">주보 2쪽</td><td class="upd">매주</td></tr>
+  <tr><td>5</td><td>최근 소식 4건. 카드를 누르면 POP-03. 12/6 기준: 담임목사 한국교회총연합 대표회장 취임, 성탄절 연합예배, 청년공동체 주관 저녁기도회, 제76회 사무총회 공고.</td><td class="src">주보 5쪽</td><td class="upd">매주</td></tr>
+  <tr><td>6</td><td>이번 주 주보(WSP-02), 새가족 안내(CON-01), 기도제목 보내기(CON-03)로 이동합니다. 기도제목 카드에는 그달 기도 주제를 보여 줍니다(12월: 우울과 외로움 가운데 있는 청년들).</td><td class="src">주보 4·5쪽</td><td class="upd">매월</td></tr>
+</table></div></div></div>
+
+<!-- ABT-01 -->
+<div class="screen"><div class="hd"><span class="id">ABT-01</span><span class="nm">청년공동체 소개</span><span class="path">소개 &gt; 청년공동체 소개</span></div>
+<div class="bd"><div class="wf">
+  <div class="row"><div class="bx tall"><span class="n">1</span>대표 사진</div><div class="bx tall"><span class="n">2</span>소개 문구 + 예배·공동체·사역 3칸</div></div>
+  <div class="row"><div class="bx"><span class="n">3</span>담임목사</div><div class="bx"><span class="n">4</span>위치</div></div>
+</div><div class="desc"><table>
+  <tr><th>#</th><th>항목</th><th>출처</th><th>갱신</th></tr>
+  <tr><td>1</td><td>청년공동체 단체 사진 1장. <span class="need">사진 수급</span></td><td class="src">수급</td><td class="upd">연 1회</td></tr>
+  <tr><td>2</td><td>공동체 이름(두나미스)의 뜻, 비전, 핵심 가치 3-4문장. 아래에 예배(주일 예배·새벽예배·저녁기도회), 공동체(1-4청, 글로벌셀), 사역(5개 사역 9개 팀) 3칸. <span class="need">소개 문구 수급</span></td><td class="src">주보 1-3쪽, 수급</td><td class="upd">연 1회</td></tr>
+  <tr><td>3</td><td>담임목사 이기용 목사, 한국교회총연합 제10회 대표회장.</td><td class="src">주보 3·5쪽</td><td class="upd">연 1회</td></tr>
+  <tr><td>4</td><td>신길교회 2층 대성전, 교회 주소·지도. <span class="need">주소 수급</span></td><td class="src">주보 2쪽, 수급</td><td class="upd">고정</td></tr>
+</table></div></div></div>
+
+<!-- ABT-02 -->
+<div class="screen"><div class="hd"><span class="id">ABT-02</span><span class="nm">구성</span><span class="path">소개 &gt; 구성</span></div>
+<div class="bd"><div class="wf">
+  <div class="bx dk" style="text-align:center"><span class="n">1</span>두나미스 청년공동체</div>
+  <div class="row3"><div class="bx"><span class="n">2</span>1청</div><div class="bx">2청</div><div class="bx">3청</div></div>
+  <div class="row"><div class="bx">4청</div><div class="bx">글로벌셀</div></div>
+  <div class="row"><div class="bx"><span class="n">3</span>청 설명</div><div class="bx">셀 설명</div></div>
+</div><div class="desc"><table>
+  <tr><th>#</th><th>항목</th><th>출처</th><th>갱신</th></tr>
+  <tr><td>1</td><td>조직도 맨 위: 두나미스 청년공동체(위원장·멘토단·행정간사·총무).</td><td class="src">주보 3쪽</td><td class="upd">반기</td></tr>
+  <tr><td>2</td><td>청마다 담당 교역자와 셀리더 인원. 1청 성효창 목사·셀리더 17명, 2청 황이삭 목사·15명, 3청 박지훈 목사·15명, 4청 박지훈 목사·<span class="need">셀리더 수급</span>, 글로벌셀 박예린 전도사·<span class="need">셀 정보 수급</span>. 모바일은 2칸씩 배치합니다.</td><td class="src">기획안 2, 주보 3쪽</td><td class="upd">반기</td></tr>
+  <tr><td>3</td><td>청(연령대별 공동체)과 셀(소그룹)의 뜻. 새가족이 어떻게 셀로 연결되는지 한 줄. <span class="need">청별 연령 기준 수급</span></td><td class="src">주보 4쪽, 수급</td><td class="upd">연 1회</td></tr>
+</table></div></div></div>
+
+<!-- ABT-03 -->
+<div class="screen"><div class="hd"><span class="id">ABT-03</span><span class="nm">섬기는 이들</span><span class="path">소개 &gt; 섬기는 이들</span></div>
+<div class="bd"><div class="wf">
+  <div class="bx"><span class="n">1</span>담임목사 (사진 + 이름)</div>
+  <div class="bx"><span class="n">2</span>담당교역자 4명 (사진 + 이름 + 담당)</div>
+  <div class="bx tall"><span class="n">3</span>청년공동체 멘토단</div>
+  <div class="bx"><span class="n">4</span>임원</div>
+  <div class="bx"><span class="n">5</span>셀리더 인원</div>
+</div><div class="desc"><table>
+  <tr><th>#</th><th>항목</th><th>출처</th><th>갱신</th></tr>
+  <tr><td>1</td><td>이기용 목사. <span class="need">사진 수급</span></td><td class="src">주보 3쪽</td><td class="upd">반기</td></tr>
+  <tr><td>2</td><td>박지훈 목사(3·4청), 황이삭 목사(2청), 성효창 목사(1청), 박예린 전도사(글로벌, 상담). <span class="need">사진 수급</span></td><td class="src">주보 3쪽</td><td class="upd">반기</td></tr>
+  <tr><td>3</td><td>위원장 신삼재 장로, 부위원장 김민석·전준수 안수집사, 부장 조영중 안수집사, 부감 정재우·이석진 안수집사·전병원 권사, 지도권사 윤혜숙A·손혜진A·오효열 권사.</td><td class="src">주보 3쪽</td><td class="upd">반기</td></tr>
+  <tr><td>4</td><td>행정간사 차선화, 총무 유예현, 부총무 김주찬.</td><td class="src">주보 3쪽</td><td class="upd">반기</td></tr>
+  <tr><td>5</td><td>셀리더는 이름 없이 청별 인원만: 1청 17명, 2청 15명, 3청 15명, 4청 <span class="need">수급</span>.</td><td class="src">주보 3쪽, 결정</td><td class="upd">반기</td></tr>
+</table></div></div></div>
+
+<!-- WSP-01 -->
+<div class="screen"><div class="hd"><span class="id">WSP-01</span><span class="nm">예배 안내</span><span class="path">예배 &gt; 예배 안내</span></div>
+<div class="bd"><div class="wf">
+  <div class="bx tall"><span class="n">1</span>예배와 기도회 표 (구분 · 시간 · 장소)</div>
+  <div class="row"><div class="bx tall"><span class="n">2</span>▶ 유튜브</div><div class="bx tall">예배 영상 설명 · [영상 전체 보기]</div></div>
+  <div class="row"><div class="bx tall"><span class="n">3</span>이번 주 예배 순서</div><div class="bx tall"><span class="n">4</span>온라인 헌금 안내 · [복사]</div></div>
+</div><div class="desc"><table>
+  <tr><th>#</th><th>항목</th><th>출처</th><th>갱신</th></tr>
+  <tr><td>1</td><td>주일 청년예배 <span class="need">시간 수급</span>(2층 대성전), 주일기도회 매 주일 12:50-13:10(2층 대성전), 새벽예배 월-금 5:00 <span class="need">장소 확인</span>, 토 오전기도회 9:00, 저녁기도회 7:00(2층 대성전), 청년 전도모임 매주 토 14:00-17:00(5층 502호). "장소와 시간이 바뀌면 미리 공지" 문구.</td><td class="src">주보 2·5쪽</td><td class="upd">변동 시</td></tr>
+  <tr><td>2</td><td>유튜브 채널의 최신 예배 영상을 자동으로 보여 줍니다. 누르면 POP-01. <span class="need">유튜브 채널 주소 수급</span></td><td class="src">기획안 4</td><td class="upd">자동</td></tr>
+  <tr><td>3</td><td>WORSHIP &amp; PRAISE. * 표시는 일어서는 순서. 경배와찬양(다같이, 6곡: 기뻐하며 경배하세, 천사들의 노래가, 마지막 날에, 샬롬, 주 사랑이 나를 숨쉬게 해, 전심으로), 대표기도, 영상광고, 말씀봉독·말씀선포(박지훈 목사), 축도, 결단찬양, 결단기도. 다음 주 예배 섬김(대표기도, 예배안내 2청). 대표기도 리더는 이름 대신 소속 청으로 표시합니다. <span class="need">소속 청 수급</span></td><td class="src">주보 1쪽</td><td class="upd">매주</td></tr>
+  <tr><td>4</td><td>일반헌금 우리은행 1005-702-772247, 건축헌금 우리은행 1005-102-772257(예금주: 기독교대한성결교회 신길교회). [복사]를 누르면 계좌번호를 복사합니다. 입금자명 규칙: 이름/생년/헌금종류(십·예·감·선·장·목).</td><td class="src">주보 1쪽</td><td class="upd">고정</td></tr>
+</table></div></div></div>
+
+<!-- WSP-02 -->
+<div class="screen"><div class="hd"><span class="id">WSP-02</span><span class="nm">주보</span><span class="path">예배 &gt; 주보</span></div>
+<div class="bd"><div class="wf">
+  <div class="row"><div class="bx tall"><span class="n">1</span>주차 목록</div><div class="bx tall"><span class="n">2</span>쪽 미리보기 5개</div></div>
+  <div class="bx"><span class="n">3</span>→ 주보 크게 보기 팝업 (이전 · 다음)</div>
+</div><div class="desc"><table>
+  <tr><th>#</th><th>항목</th><th>출처</th><th>갱신</th></tr>
+  <tr><td>1</td><td>주보 날짜와 쪽수 목록, 최신이 위. 지난 주보는 월별로 묶어 봅니다. 모바일은 목록이 위, 쪽 미리보기가 아래.</td><td class="src">기획안 7</td><td class="upd">매주</td></tr>
+  <tr><td>2</td><td>관리자가 주보 이미지(JPG) 여러 장을 한 번에 올리면 쪽 순서대로 작은 미리보기 이미지를 만듭니다. 12/6 주보 5쪽: 1 WORSHIP &amp; PRAISE, 2 SPECIAL NEWS·WEEKLY SCHEDULE, 3 MISSION·섬기는 이들, 4 새가족 안내, 5 DUNA NEWS.</td><td class="src">주보 1-5쪽</td><td class="upd">매주</td></tr>
+  <tr><td>3</td><td>POP-02. 좌우 버튼이나 화면을 옆으로 밀어 쪽을 넘깁니다. 개인 이름이 있는 칸(군파송 현황, 새가족 등록자, 셀리더)은 가린 이미지를 올립니다(<a href="#s6">결정 필요 2번</a>).</td><td class="src">결정</td><td class="upd">매주</td></tr>
+</table></div></div></div>
+
+<!-- CON-01 -->
+<div class="screen"><div class="hd"><span class="id">CON-01</span><span class="nm">교육/행사 안내</span><span class="path">함께하기 &gt; 교육/행사 안내</span></div>
+<div class="bd"><div class="wf">
+  <div class="bx tall"><span class="n">1</span>새가족 정착 과정 8단계</div>
+  <div class="row"><div class="bx tall"><span class="n">2</span>4주 새가족 교육 표</div><div class="bx"><span class="n">3</span>정착 현황 숫자</div></div>
+  <div class="bx"><span class="n">4</span>DUNA-MEETING 교역자 심방 · [심방 신청]</div>
+  <div class="bx tall"><span class="n">5</span>행사 카드 목록</div>
+</div><div class="desc"><table>
+  <tr><th>#</th><th>항목</th><th>출처</th><th>갱신</th></tr>
+  <tr><td>1</td><td>환영 문구와 8단계: ① 교회 출석 ② 새가족 등록(카드 작성, 새가족실 환영, 담임목사님과 사진 촬영, 4주 교육 안내, 바나바 연결) ③ 4주 새가족 성경공부(연령별 팀·공동체·목장 연결, 심방, 엽서) ④ 1:1 양육 8주 성경공부(선택) ⑤ 특강 및 본당 수료인사(매 다섯째 주) ⑥ 수료자 오찬(상·하반기) ⑦ 4주 세례교육(상·하반기) ⑧ 교회 리더십. PC 4칸 2줄, 모바일 1칸.</td><td class="src">주보 4쪽</td><td class="upd">연 1회</td></tr>
+  <tr><td>2</td><td>주일 오후 3:00, 2층 새가족 환영실 및 교육실. 1-4주 만남 주제.</td><td class="src">주보 4쪽</td><td class="upd">연 1회</td></tr>
+  <tr><td>3</td><td>2026년 새가족 정착 현황 누계 188명(전도 113명, 스스로 75명, 26.11.29 기준). 등록자 이름과 인도자 이름은 표시하지 않습니다.</td><td class="src">주보 4쪽, 결정</td><td class="upd">매주</td></tr>
+  <tr><td>4</td><td>카톡도, 회사 앞 카페도 좋은 교역자 심방. 주제: 신앙, 결혼, 연애, 진로, 이직. [심방 신청]은 CON-03 심방 신청 양식으로 이동합니다(주보의 QR 대신).</td><td class="src">주보 4쪽</td><td class="upd">고정</td></tr>
+  <tr><td>5</td><td>행사·공고·기도회 카드. 12/6 기준: 성탄절 연합예배, 저녁기도회 주간, 사무총회 공고, Prayers with YOU 12월 주제. 관리자가 행사 날짜를 넣으면 지난 행사는 자동으로 내려갑니다.</td><td class="src">주보 5쪽</td><td class="upd">매주</td></tr>
+</table></div></div></div>
+
+<!-- CON-02 -->
+<div class="screen"><div class="hd"><span class="id">CON-02</span><span class="nm">사역팀 안내</span><span class="path">함께하기 &gt; 사역팀 안내</span></div>
+<div class="bd"><div class="wf">
+  <div class="row3"><div class="bx tall"><span class="n">1</span>행정총괄</div><div class="bx tall">예배사역</div><div class="bx tall">문화사역</div></div>
+  <div class="row3"><div class="bx">선교사역</div><div class="bx">섬김사역</div><div class="bx dk"><span class="n">2</span>지원 문의</div></div>
+  <div class="row"><div class="bx tall"><span class="n">3</span>후원 선교지 표</div><div class="bx tall"><span class="n">4</span>군파송 인원</div></div>
+</div><div class="desc"><table>
+  <tr><th>#</th><th>항목</th><th>출처</th><th>갱신</th></tr>
+  <tr><td>1</td><td>5개 사역 9개 팀: 행정총괄(행정팀, 디벨로퍼(개발팀)), 예배사역(경배팀, 기도팀, 영상팀), 문화사역(V.O.S(중창단), 디자인팀), 선교사역(전도팀), 섬김사역(새가족팀). 팀마다 한 줄 소개. <span class="need">팀 소개 수급</span></td><td class="src">주보 3쪽, 수급</td><td class="upd">반기</td></tr>
+  <tr><td>2</td><td>[지원 문의]는 CON-03 카카오톡 채널로 연결합니다.</td><td class="src">제안</td><td class="upd">고정</td></tr>
+  <tr><td>3</td><td>MISSION 청년공동체 후원 선교지 6곳: 대만(김현철, 정위룬), 필리핀(전명근, 권순자), 네팔(방창인, 이정희), 일본(권윤일, 다케다키쿠코), 캄보디아(김응수, 조은혜), 캄보디아(방명진) 선교사님.</td><td class="src">주보 3쪽</td><td class="upd">반기</td></tr>
+  <tr><td>4</td><td>군파송 인원만: 16명(장교 3명, 부사관 2명 포함). 이름과 입대·전역월은 표시하지 않습니다.</td><td class="src">주보 3쪽, 결정</td><td class="upd">반기</td></tr>
+</table></div></div></div>
+
+<!-- CON-03 -->
+<div class="screen"><div class="hd"><span class="id">CON-03</span><span class="nm">문의</span><span class="path">함께하기 &gt; 문의</span></div>
+<div class="bd"><div class="wf">
+  <div class="bx" style="background:#eee"><span class="n">1</span>카카오톡 채널 배너 · [카톡 채널 열기]</div>
+  <div class="row"><div class="bx tall"><span class="n">2</span>기도제목 보내기 양식</div><div class="bx tall"><span class="n">3</span>심방 신청 양식</div></div>
+</div><div class="desc"><table>
+  <tr><th>#</th><th>항목</th><th>출처</th><th>갱신</th></tr>
+  <tr><td>1</td><td>기획안의 "카톡 연계"를 카카오톡 채널 1:1 채팅으로 제안합니다. 새가족 등록, 셀 배정, 사역팀 지원, 심방 신청을 받습니다(<a href="#s6">결정 필요 3번</a>).</td><td class="src">기획안 9</td><td class="upd">고정</td></tr>
+  <tr><td>2</td><td>Prayers with YOU. 구분(주제별 기도 / 긴급 기도), 이름(선택, 익명 가능), 기도제목. 보낸 기도제목은 관리자 화면에 모이고, 기도팀이 확인합니다(전달 방법은 결정 필요 4번).</td><td class="src">주보 5쪽</td><td class="upd">매월 주제</td></tr>
+  <tr><td>3</td><td>DUNA-MEETING. 이름, 연락처, 주제(신앙·결혼·연애·진로·이직·기타), 편한 시간과 장소, 개인정보 수집·이용 동의(필수). 신청 내용은 관리자 화면에 모이고, 담당 교역자가 확인해 연락합니다.</td><td class="src">주보 4쪽</td><td class="upd">고정</td></tr>
+</table></div></div></div>
+
+<!-- MED-01 -->
+<div class="screen"><div class="hd"><span class="id">MED-01</span><span class="nm">사진/영상</span><span class="path">사진/영상</span></div>
+<div class="bd"><div class="wf">
+  <div class="bx"><span class="n">1</span>분류: 전체 · 예배 영상 · 행사 · 셀 · 선교·전도</div>
+  <div class="row3"><div class="bx tall"><span class="n">2</span>앨범</div><div class="bx tall">앨범</div><div class="bx tall">▶ 영상</div></div>
+</div><div class="desc"><table>
+  <tr><th>#</th><th>항목</th><th>출처</th><th>갱신</th></tr>
+  <tr><td>1</td><td>분류를 누르면 해당 앨범만 보여 줍니다. 분류 이름은 제안입니다.</td><td class="src">제안</td><td class="upd">고정</td></tr>
+  <tr><td>2</td><td>PC 4칸, 태블릿 3칸, 모바일 2칸. 사진 앨범은 POP-04, 영상은 POP-01. 예배 영상은 유튜브 채널에서 자동으로 가져오고, 사진은 영상팀·디자인팀이 앨범 단위로 올립니다.</td><td class="src">기획안 8</td><td class="upd">수시</td></tr>
+</table></div></div></div>
+
+<!-- POPUPS -->
+<div class="screen"><div class="hd"><span class="id">POP-01-04</span><span class="nm">팝업</span><span class="path">공통</span></div>
+<div class="bd"><div class="wf">
+  <div class="bx tall"><span class="n">1</span>제목 · × 닫기 / 내용</div>
+</div><div class="desc"><table>
+  <tr><th>#</th><th>항목</th><th>출처</th><th>갱신</th></tr>
+  <tr><td>1</td><td>공통: 위에 제목과 × 버튼, 바깥 어두운 영역을 누르거나 Esc를 누르면 닫힙니다. POP-01 유튜브 재생, POP-02 주보 쪽 넘김, POP-03 소식 본문(분류, 제목, 일시·장소), POP-04 사진 넘겨 보기.</td><td class="src">제안</td><td class="upd">-</td></tr>
+</table></div></div></div>
+
+<h2 id="s5">5. 주보 내용과 화면 대응표</h2>
+<table>
+  <tr><th>주보 쪽</th><th>주보 내용</th><th>들어가는 화면</th><th>공개 방식</th></tr>
+  <tr><td class="c">1</td><td>WORSHIP &amp; PRAISE 예배 순서, 다음 주 예배 섬김</td><td>MAIN 2, WSP-01 3</td><td>대표기도 리더는 소속 청으로</td></tr>
+  <tr><td class="c">1</td><td>온라인 헌금 안내(계좌, 입금자명 규칙)</td><td>WSP-01 4</td><td>그대로</td></tr>
+  <tr><td class="c">2</td><td>SPECIAL NEWS 성탄절</td><td>MAIN 3</td><td>그대로</td></tr>
+  <tr><td class="c">2</td><td>WEEKLY SCHEDULE, 매주 고정 일정</td><td>MAIN 4, WSP-01 1</td><td>그대로</td></tr>
+  <tr><td class="c">3</td><td>MISSION 후원 선교지</td><td>CON-02 3</td><td>그대로</td></tr>
+  <tr><td class="c">3</td><td>군파송 현황</td><td>CON-02 4</td><td>인원만</td></tr>
+  <tr><td class="c">3</td><td>청년공동체를 섬기는 분들</td><td>ABT-02, ABT-03</td><td>교역자·멘토단·임원 이름, 셀리더 인원만</td></tr>
+  <tr><td class="c">3</td><td>청년공동체 사역팀</td><td>CON-02 1</td><td>그대로</td></tr>
+  <tr><td class="c">4</td><td>새가족 환영 및 교육 안내, 8단계, 4주 교육</td><td>CON-01 1·2</td><td>그대로</td></tr>
+  <tr><td class="c">4</td><td>2026년 새가족 정착 현황</td><td>CON-01 3</td><td>누계만</td></tr>
+  <tr><td class="c">4</td><td>DUNA-MEETING 교역자 심방</td><td>CON-01 4, CON-03 3</td><td>QR 대신 신청 양식</td></tr>
+  <tr><td class="c">5</td><td>DUNA NEWS 4건</td><td>MAIN 5, CON-01 5</td><td>그대로</td></tr>
+  <tr><td class="c">5</td><td>Prayers with YOU</td><td>MAIN 6, CON-03 2</td><td>그대로</td></tr>
+</table>
+
+<h2 id="s6">6. 결정이 필요한 사항</h2>
+<table class="iss">
+  <tr><th>번호</th><th>내용</th><th>제안</th><th>결정할 분</th></tr>
+  <tr><td>1</td><td>대메뉴 구성. 기획안 메뉴 9개를 PC 한 줄에 모두 두면 좁습니다.</td><td>소개 · 예배 · 함께하기 · 사진/영상 대메뉴 4개 아래에 두고, 하위 메뉴는 기획안 이름 그대로 씁니다.</td><td>청년부</td></tr>
+  <tr><td>2</td><td>주보 이미지 공개. 주보 3·4쪽에 군파송 명단, 새가족 등록자·인도자, 셀리더 이름이 있습니다.</td><td>가린 이미지를 올리거나, 해당 쪽은 홈페이지에 올리지 않습니다. 매주 가리는 작업이 부담이면 웹용 주보에서 그 칸을 빼고 디자인합니다.</td><td>청년부·디자인팀</td></tr>
+  <tr><td>3</td><td>카톡 연계 방식(기획안 9).</td><td>카카오톡 채널(무료, 1:1 채팅, 여러 관리자가 함께 응답)을 권합니다. 오픈채팅은 담당자가 바뀌면 관리가 끊깁니다.</td><td>청년부</td></tr>
+  <tr><td>4</td><td>매주 입력할 사람과 방법. 말씀, 예배 순서, 일정, 소식, 주보 이미지가 매주 바뀝니다.</td><td>행정간사 또는 디벨로퍼(개발팀)가 관리자 화면에 입력합니다. 주보를 올리는 날(예: 토요일)을 정합니다. 기도제목·심방 신청을 누가 확인하고 어떻게 알림을 받을지(카톡, 메일)도 함께 정합니다.</td><td>청년부</td></tr>
+  <tr><td>5</td><td>제작·운영 방식(직접 개발, 홈페이지 제작 도구, 교회 홈페이지 하위 메뉴).</td><td>디벨로퍼(개발팀) 인원과 관리 부담을 보고 정합니다. 화면설계는 어느 방식이든 그대로 씁니다.</td><td>청년부</td></tr>
+  <tr><td>6</td><td>수급할 내용: 주일 청년예배 시간, 새벽예배 장소, 교회 주소, 소개 문구, 청별 연령 기준, 4청 셀리더, 글로벌셀 정보, 사역팀 소개, 교역자 사진, 유튜브 채널 주소, 대표기도 리더 소속 청, 수요일 저녁기도회 여부(주보 2쪽 일정표에는 없고 5쪽 소식에는 월-목으로 적혀 있음).</td><td>청년부 행정팀에 한 번에 요청합니다.</td><td>청년부</td></tr>
+</table>
+
+<h2 id="s7">7. 변경 이력</h2>
+<table>
+  <tr><th>버전</th><th>날짜</th><th>내용</th></tr>
+  <tr><td>V0.1</td><td>2026-12-11</td><td>초안. 기획안 메뉴 9개에 12/6 주보 내용 반영, 개인정보 공개 기준 반영</td></tr>
+</table>
+
+</div>
+</body>
+</html>

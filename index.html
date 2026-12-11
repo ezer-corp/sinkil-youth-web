@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DUNAMIS 두나미스 청년공동체 | 신길교회 (프로토타입 V0.1)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --ink:#121212; --ink2:#3a3a3a; --mute:#777; --line:#e4e4e4; --bg:#fff; --soft:#f4f4f4;
+  --pink:#d6407f; --pink-soft:#fbe9f1; --blue:#4a9ad4; --blue-soft:#e8f3fb; --dark:#0d0d0d;
+  --w:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+img{max-width:100%}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+.proto-bar{background:#ffe9a8;color:#5a4500;font-size:13px;text-align:center;padding:6px 12px}
+.proto-bar b{font-weight:700}
+
+/* 머리글 */
+header.gnb{position:sticky;top:0;z-index:50;background:rgba(13,13,13,.92);backdrop-filter:blur(8px);color:#fff}
+header.gnb .wrap{display:flex;align-items:center;height:68px;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em}
+.logo .mark{width:30px;height:30px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-size:13px}
+.logo small{display:block;font-weight:500;font-size:11px;letter-spacing:0;color:#bbb;line-height:1.2}
+nav.menu{margin:0 auto;display:flex;gap:6px}
+nav.menu .grp{position:relative}
+nav.menu .grp>a{display:block;padding:22px 16px;font-weight:600;font-size:15px}
+nav.menu .grp>a.on{color:var(--pink)}
+nav.menu .sub{position:absolute;left:50%;transform:translateX(-50%);top:62px;background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:8px;min-width:170px;display:none}
+nav.menu .grp:hover .sub,nav.menu .grp:focus-within .sub{display:block}
+nav.menu .sub a{display:block;padding:9px 14px;border-radius:8px;font-size:14px}
+nav.menu .sub a:hover,nav.menu .sub a.on{background:var(--pink-soft);color:var(--pink)}
+.gnb-right{display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.4)}
+.pill.solid{background:#fff;color:var(--ink);border-color:#fff}
+.pill.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+.hamb{display:none;background:none;border:0;color:#fff;font-size:26px;margin-left:auto}
+
+/* 모바일 메뉴 */
+#mmenu{position:fixed;inset:0;background:var(--dark);color:#fff;z-index:80;display:none;overflow:auto;padding:20px 24px 40px}
+#mmenu.open{display:block}
+#mmenu .top{display:flex;justify-content:space-between;align-items:center;height:48px}
+#mmenu .close{background:none;border:0;color:#fff;font-size:28px}
+#mmenu h4{margin:26px 0 8px;color:var(--pink);font-size:13px;letter-spacing:.1em}
+#mmenu a.mi{display:block;font-size:22px;font-weight:700;padding:6px 0}
+
+/* 공통 */
+section.page{display:none}
+section.page.on{display:block}
+.sec{padding:88px 0}
+.sec.tight{padding:56px 0}
+.sec.gray{background:var(--soft)}
+.sec.dark{background:var(--dark);color:#fff}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--pink);text-transform:uppercase}
+h1,h2,h3{line-height:1.25;margin:0}
+.h-sec{font-size:clamp(28px,4vw,44px);font-weight:800;margin:8px 0 14px;letter-spacing:-.01em}
+.lead{color:var(--ink2);font-size:17px;max-width:720px}
+.sec.dark .lead{color:#c9c9c9}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.sec.gray .card{border-color:transparent}
+.card h3{font-size:19px;margin-bottom:8px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--pink-soft);color:var(--pink)}
+.tag.blue{background:var(--blue-soft);color:var(--blue)}
+.tag.gray{background:#eee;color:#555}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;background:var(--ink);color:#fff;border:0}
+.btn.pink{background:var(--pink)}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.sec.dark .btn.line{color:#fff;border-color:#fff}
+.more{font-weight:700;color:var(--pink);font-size:15px}
+.ph{background:repeating-linear-gradient(45deg,#e9e9e9 0 10px,#f2f2f2 10px 20px);border-radius:14px;display:grid;place-items:center;color:#888;font-size:14px;text-align:center;padding:12px}
+.need{display:inline-block;font-size:12px;font-weight:700;color:#9a6a00;background:#fff3cd;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.page-head{background:var(--dark);color:#fff;padding:72px 0 56px}
+.page-head .crumb{font-size:13px;color:#aaa}
+.page-head h1{font-size:clamp(34px,5vw,56px);font-weight:800;margin:8px 0 10px}
+.page-head p{color:#c9c9c9;margin:0;max-width:680px}
+.subnav{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:68px;z-index:20}
+.subnav .wrap{display:flex;gap:4px;overflow-x:auto}
+.subnav a{padding:16px 14px;font-weight:600;color:var(--mute);white-space:nowrap;border-bottom:2px solid transparent}
+.subnav a.on{color:var(--ink);border-color:var(--pink)}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th,table.t td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{font-size:13px;color:var(--mute);font-weight:600;background:#fafafa}
+
+/* 메인 */
+.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden;padding:40px 0 70px}
+.hero .meta{display:flex;justify-content:space-between;font-size:13px;color:#aaa}
+.hero .next{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-size:13px;margin:36px auto 0}
+.hero .next i{width:7px;height:7px;border-radius:50%;background:var(--pink);display:inline-block}
+.hero .big{font-size:clamp(64px,15vw,210px);font-weight:900;line-height:.9;letter-spacing:-.03em;margin:26px 0 0;text-align:center}
+.hero .big span{color:var(--pink)}
+.hero .sub{text-align:center;font-size:clamp(18px,2.4vw,26px);margin-top:22px;font-weight:600}
+.hero .sub b{color:var(--pink)}
+.hero .ctas{display:flex;gap:10px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.word{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
+.video{aspect-ratio:16/9;background:#222;border-radius:16px;display:grid;place-items:center;color:#bbb;position:relative}
+.video .play{width:64px;height:64px;border-radius:50%;background:var(--pink);display:grid;place-items:center;color:#fff;font-size:24px}
+.video small{position:absolute;bottom:12px;left:14px;font-size:12px;color:#999}
+.special{border-radius:20px;background:linear-gradient(135deg,#7d1020,#b3202f);color:#fff;padding:44px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center}
+.special h3{font-size:clamp(28px,4vw,42px);font-weight:800}
+.special .when{font-size:18px;margin-top:10px}
+.special .gift{font-size:20px;line-height:1.5;text-align:right;opacity:.9}
+
+/* 주간 일정 */
+.week{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.day{background:#fff;border-radius:12px;padding:14px 10px;min-height:150px;border:1px solid var(--line)}
+.day .d{font-size:26px;font-weight:800}
+.day .w{font-size:12px;color:var(--mute);font-weight:700;letter-spacing:.08em}
+.day.sun .d,.day.sun .w{color:var(--pink)}
+.ev{display:block;font-size:12px;border-radius:6px;padding:4px 6px;margin-top:6px;line-height:1.35}
+.ev.dawn{background:var(--pink-soft);color:#a8305f}
+.ev.eve{background:var(--blue-soft);color:#2c6f9f}
+.ev.fix{background:#eee;color:#444}
+.fixed-box{background:#fff;border-radius:12px;padding:16px;border:1px solid var(--line)}
+
+/* 뉴스 */
+.news .card .date{font-size:13px;color:var(--mute);margin-top:10px}
+
+/* 구성 조직도 */
+.org{display:flex;flex-direction:column;align-items:center;gap:0}
+.org .node{background:var(--ink);color:#fff;border-radius:14px;padding:14px 26px;font-weight:700;text-align:center}
+.org .stem{width:2px;height:26px;background:#ccc}
+.org .row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;width:100%;position:relative;padding-top:26px}
+.org .row:before{content:"";position:absolute;top:0;left:10%;right:10%;height:2px;background:#ccc}
+.org .unit{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;position:relative}
+.org .unit:before{content:"";position:absolute;top:-26px;left:50%;width:2px;height:26px;background:#ccc}
+.org .unit b{display:block;font-size:22px}
+.org .unit .p{font-size:14px;color:var(--ink2);margin-top:4px}
+.org .unit .c{font-size:13px;color:var(--pink);font-weight:700;margin-top:8px}
+
+/* 섬기는 이들 */
+.staff{display:grid;grid-template-columns:160px 1fr;border-top:2px solid var(--ink)}
+.staff>div{padding:18px 6px;border-bottom:1px solid var(--line)}
+.staff .k{color:var(--pink);font-weight:700}
+.people{display:flex;flex-wrap:wrap;gap:10px}
+.person{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:999px;padding:6px 16px 6px 6px}
+.person .av{width:34px;height:34px;border-radius:50%;background:#d9d9d9;display:grid;place-items:center;font-size:13px;color:#666}
+.person small{color:var(--mute);margin-left:4px}
+
+/* 예배 순서 */
+.order{border-top:2px solid var(--ink)}
+.order .r{display:grid;grid-template-columns:28px 150px 150px 1fr;padding:14px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.order .st{color:var(--pink)}
+.order .n{font-weight:700;letter-spacing:.2em}
+.order .who{color:var(--ink2)}
+.songs{line-height:1.9;font-weight:600}
+
+/* 새가족 흐름 */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.step{background:#fff;border-radius:16px;padding:20px;border:1px solid var(--line);position:relative}
+.step .no{width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.step h4{margin:12px 0 6px;font-size:17px}
+.step p{margin:0;font-size:14px;color:var(--ink2)}
+.stat{display:flex;gap:16px;flex-wrap:wrap}
+.stat .s{background:#fff;border-radius:16px;padding:20px 24px;flex:1;min-width:160px;border:1px solid var(--line)}
+.stat .s b{font-size:34px;font-weight:800;display:block}
+.stat .s span{font-size:14px;color:var(--mute)}
+
+/* 사역팀 */
+.min{border-radius:18px;padding:26px;background:#fff;border:1px solid var(--line)}
+.min .cat{font-size:13px;font-weight:700;color:var(--pink)}
+.min h3{font-size:22px;margin:6px 0 14px}
+.team{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.team span{color:var(--mute);font-size:14px}
+
+/* 주보 */
+.bul-list{display:grid;grid-template-columns:260px 1fr;gap:28px}
+.bul-week{display:block;padding:14px 16px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px}
+.bul-week.on{border-color:var(--pink);background:var(--pink-soft)}
+.bul-week b{display:block}
+.bul-week small{color:var(--mute)}
+.pages{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.pg{aspect-ratio:1/2.1;border-radius:10px;background:#fff;border:1px solid var(--line);padding:12px;font-size:12px;display:flex;flex-direction:column;gap:6px;text-align:left}
+.pg b{font-size:13px}
+.pg .bar{height:6px;background:#eee;border-radius:3px}
+.pg .bar.p{background:var(--pink-soft)}
+.pg .bar.s{width:60%}
+.pg em{font-style:normal;color:var(--mute);margin-top:auto}
+
+/* 사진 */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gal .it{aspect-ratio:4/3;border-radius:12px;position:relative;overflow:hidden;cursor:pointer;border:0;padding:0}
+.gal .it .ph{height:100%;border-radius:0}
+.gal .it span{position:absolute;left:10px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px}
+
+/* 문의 */
+.kakao{background:#fee500;color:#191919;border-radius:20px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.kakao h3{font-size:26px}
+.form label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.form input,.form select,.form textarea{width:100%;padding:12px 14px;border:1px solid #ccc;border-radius:10px;font:inherit}
+.form textarea{min-height:110px}
+.radio{display:flex;gap:10px;flex-wrap:wrap}
+.radio label{display:flex;align-items:center;gap:6px;border:1px solid #ccc;border-radius:999px;padding:8px 14px;margin:0;font-weight:500}
+.radio input{width:auto}
+
+/* 팝업 */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:90;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal .box{background:#fff;border-radius:18px;max-width:880px;width:100%;max-height:90vh;overflow:auto;position:relative}
+.modal .mh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
+.modal .mh button{background:none;border:0;font-size:26px}
+.modal .mb{padding:20px}
+.viewer{display:flex;align-items:center;gap:12px}
+.viewer .pgbig{flex:1;aspect-ratio:1/1.6;max-height:70vh}
+.viewer button.nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px}
+
+/* 바닥글 */
+footer{background:var(--dark);color:#aaa;padding:56px 0 40px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+footer h5{color:#fff;margin:0 0 10px;font-size:14px}
+footer a{display:block;padding:3px 0}
+footer .copy{border-top:1px solid #2a2a2a;margin-top:36px;padding-top:20px;font-size:12px}
+
+/* 반응형 */
+@media (max-width:1024px){
+  nav.menu,.gnb-right .pill:not(.pink){display:none}
+  .hamb{display:block}
+  .gnb-right{margin-left:auto}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .week{grid-template-columns:repeat(4,1fr)}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .gal{grid-template-columns:repeat(3,1fr)}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .wrap{padding:0 18px}
+  .sec{padding:60px 0}
+  .g2,.g3,.g4,.word,.special,.bul-list{grid-template-columns:1fr}
+  .special{padding:28px}.special .gift{text-align:left}
+  .week{grid-template-columns:repeat(2,1fr)}
+  .week .fixed-wrap{grid-column:1/-1}
+  .org .row{grid-template-columns:1fr 1fr}
+  .org .row:before,.org .unit:before{display:none}
+  .staff{grid-template-columns:1fr}.staff .k{padding-bottom:0;border-bottom:0}
+  .order .r{grid-template-columns:20px 1fr;row-gap:2px}
+  .order .r .who,.order .r .what{grid-column:2}
+  .pages{grid-template-columns:repeat(3,1fr)}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .gnb-right .pill.pink{padding:7px 12px;font-size:13px}
+  .subnav{top:68px}
+}
+</style>
+</head>
+<body>
+<div class="proto-bar"><b>프로토타입 V0.1</b> · 2026-12-06 주보 내용 기준 · 노란 표시는 수급이 필요한 내용</div>
+
+<header class="gnb">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="두나미스 청년공동체 처음 화면"><span class="mark">D</span><span>DUNAMIS<small>신길교회 청년공동체</small></span></a>
+    <nav class="menu" aria-label="주 메뉴">
+      <div class="grp"><a href="#about" data-g="about">소개</a>
+        <div class="sub"><a href="#about">청년공동체 소개</a><a href="#org">구성</a><a href="#staff">섬기는 이들</a></div></div>
+      <div class="grp"><a href="#worship" data-g="worship">예배</a>
+        <div class="sub"><a href="#worship">예배 안내</a><a href="#bulletin">주보</a></div></div>
+      <div class="grp"><a href="#events" data-g="connect">함께하기</a>
+        <div class="sub"><a href="#events">교육/행사 안내</a><a href="#ministry">사역팀 안내</a><a href="#contact">문의</a></div></div>
+      <div class="grp"><a href="#media" data-g="media">사진/영상</a></div>
+    </nav>
+    <div class="gnb-right">
+      <a class="pill" href="#worship">▶ 예배 영상</a>
+      <a class="pill pink" href="#contact">카톡 문의</a>
+    </div>
+    <button class="hamb" aria-label="메뉴 열기" onclick="mm(true)">☰</button>
+  </div>
+</header>
+
+<div id="mmenu" role="dialog" aria-label="전체 메뉴">
+  <div class="top"><b>DUNAMIS</b><button class="close" aria-label="메뉴 닫기" onclick="mm(false)">×</button></div>
+  <h4>소개</h4><a class="mi" href="#about">청년공동체 소개</a><a class="mi" href="#org">구성</a><a class="mi" href="#staff">섬기는 이들</a>
+  <h4>예배</h4><a class="mi" href="#worship">예배 안내</a><a class="mi" href="#bulletin">주보</a>
+  <h4>함께하기</h4><a class="mi" href="#events">교육/행사 안내</a><a class="mi" href="#ministry">사역팀 안내</a><a class="mi" href="#contact">문의</a>
+  <h4>사진/영상</h4><a class="mi" href="#media">사진/영상</a>
+</div>
+
+<main>
+<!-- ===== MAIN ===== -->
+<section class="page" id="p-home" data-route="home">
+  <div class="hero">
+    <div class="wrap">
+      <div class="meta"><span>● 신길교회 2층 대성전</span><span>DUNAMIS YOUTH</span></div>
+      <div style="text-align:center"><span class="next"><i></i>NEXT · 주일 청년예배 <span class="need">시간 수급</span></span></div>
+      <div class="big">DUNA<br>MIS<span>.</span></div>
+      <p class="sub">함께 예배하고, 함께 기도하는 <b>청년공동체</b></p>
+      <div class="ctas">
+        <a class="btn pink" href="#worship">예배 안내</a>
+        <a class="btn line" href="#events" style="color:#fff;border-color:#fff">처음 오셨나요?</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap word">
+      <div>
+        <button class="video" style="width:100%;border:0" onclick="openModal('m-video')" aria-label="이번 주 말씀 영상 재생">
+          <span class="play">▶</span><small>유튜브 영상 연동 자리</small>
+        </button>
+      </div>
+      <div>
+        <span class="eyebrow">This Week's Word</span>
+        <h2 class="h-sec">누구와 함께할 것인가?</h2>
+        <p class="lead">고린도후서 6장 14절-7장 1절 (신 p.292)<br>박지훈 목사</p>
+        <p style="margin-top:20px"><a class="more" href="#worship">이번 주 예배 순서 보기 →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec tight">
+    <div class="wrap">
+      <div class="special">
+        <div>
+          <span class="tag" style="background:rgba(255,255,255,.18);color:#fff">SPECIAL NEWS</span>
+          <h3 style="margin-top:14px">성탄절은 교회 가는 날!</h3>
+          <p class="when">가족·이웃 초청 성탄절 연합예배<br>12월 25일(금) 오전 11시 · 신길교회 2층 대성전</p>
+        </div>
+        <div class="gift">우리 삶의<br>최고의 선물은<br>예수님입니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec gray">
+    <div class="wrap">
+      <span class="eyebrow">Weekly Schedule</span>
+      <h2 class="h-sec">이번 주 일정 <small style="font-size:18px;color:var(--mute);font-weight:600">12/6-12/13</small></h2>
+      <div class="week" id="week"></div>
+    </div>
+  </div>
+
+  <div class="sec news">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px">
+        <div><span class="eyebrow">DUNA News</span><h2 class="h-sec">청년공동체 소식</h2></div>
+        <a class="more" href="#events">교육/행사 전체 보기 →</a>
+      </div>
+      <div class="grid g4" style="margin-top:14px">
+        <button class="card" style="text-align:left;cursor:pointer" onclick="openNews(0)"><span class="tag">교회 소식</span><h3 style="margin-top:12px">이기용 담임목사 한국교회총연합 제10회 대표회장 취임</h3><p class="date">기도와 중보 요청</p></button>
+        <button class="card" style="text-align:left;cursor:pointer" onclick="openNews(1)"><span class="tag">행사</span><h3 style="margin-top:12px">가족·이웃 초청 성탄절 연합예배</h3><p class="date">12/25(금) · 2층 대성전</p></button>
+        <button class="card" style="text-align:left;cursor:pointer" onclick="openNews(2)"><span class="tag blue">기도회</span><h3 style="margin-top:12px">청년공동체 주관 저녁기도회</h3><p class="date">12/7(월)-12/12(토) · 2층 대성전</p></button>
+        <button class="card" style="text-align:left;cursor:pointer" onclick="openNews(3)"><span class="tag gray">공고</span><h3 style="margin-top:12px">제76회 사무총회 공고</h3><p class="date">12/20(주일) 3부 예배 후</p></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec dark">
+    <div class="wrap grid g3">
+      <a class="card" href="#bulletin" style="background:#1b1b1b;border-color:#2a2a2a;color:#fff"><span class="eyebrow">Bulletin</span><h3 style="margin-top:10px">이번 주 주보</h3><p style="color:#aaa;margin:0">2026년 12월 6일 · 5쪽</p></a>
+      <a class="card" href="#events" style="background:#1b1b1b;border-color:#2a2a2a;color:#fff"><span class="eyebrow">Welcome</span><h3 style="margin-top:10px">새가족 안내</h3><p style="color:#aaa;margin:0">주일 오후 3시 · 2층 새가족 환영실</p></a>
+      <a class="card" href="#contact" style="background:#1b1b1b;border-color:#2a2a2a;color:#fff"><span class="eyebrow">Prayers with You</span><h3 style="margin-top:10px">기도제목 보내기</h3><p style="color:#aaa;margin:0">12월 주제: 우울과 외로움 가운데 있는 청년들</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 소개 ===== -->
+<section class="page" id="p-about" data-route="about">
+  <div class="page-head"><div class="wrap"><div class="crumb">소개</div><h1>청년공동체 소개</h1><p>신길교회 두나미스 청년공동체를 소개합니다.</p></div></div>
+  <div class="subnav"><div class="wrap"><a href="#about" class="on">청년공동체 소개</a><a href="#org">구성</a><a href="#staff">섬기는 이들</a></div></div>
+  <div class="sec">
+    <div class="wrap grid g2" style="align-items:center">
+      <div class="ph" style="aspect-ratio:4/3">청년공동체 대표 사진</div>
+      <div>
+        <span class="eyebrow">About Dunamis</span>
+        <h2 class="h-sec">두나미스 청년공동체</h2>
+        <p class="lead">소개 문구 자리입니다. 공동체 이름의 뜻, 비전, 핵심 가치를 3-4문장으로 씁니다. <span class="need">소개 문구 수급</span></p>
+        <div class="grid g3" style="margin-top:26px">
+          <div class="card" style="padding:18px"><b style="color:var(--pink)">예배</b><p style="margin:6px 0 0;font-size:14px">주일 예배, 새벽예배, 저녁기도회</p></div>
+          <div class="card" style="padding:18px"><b style="color:var(--pink)">공동체</b><p style="margin:6px 0 0;font-size:14px">1-4청과 글로벌셀</p></div>
+          <div class="card" style="padding:18px"><b style="color:var(--pink)">사역</b><p style="margin:6px 0 0;font-size:14px">5개 사역 9개 팀</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec gray tight">
+    <div class="wrap grid g2">
+      <div class="card"><span class="eyebrow">Senior Pastor</span><h3 style="margin-top:8px">담임목사 이기용 목사</h3><p style="margin:0;color:var(--ink2)">한국교회총연합 제10회 대표회장</p></div>
+      <div class="card"><span class="eyebrow">Location</span><h3 style="margin-top:8px">신길교회 2층 대성전</h3><p style="margin:0;color:var(--ink2)">기독교대한성결교회 신길교회 · 주소와 지도 <span class="need">주소 확인</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 구성 ===== -->
+<section class="page" id="p-org" data-route="org">
+  <div class="page-head"><div class="wrap"><div class="crumb">소개</div><h1>구성</h1><p>청년공동체는 1-4청과 글로벌셀로 모입니다.</p></div></div>
+  <div class="subnav"><div class="wrap"><a href="#about">청년공동체 소개</a><a href="#org" class="on">구성</a><a href="#staff">섬기는 이들</a></div></div>
+  <div class="sec">
+    <div class="wrap">
+      <div class="org">
+        <div class="node">두나미스 청년공동체<br><small style="font-weight:500;color:#bbb">위원장 · 멘토단 · 행정간사 · 총무</small></div>
+        <div class="stem"></div>
+        <div class="row">
+          <div class="unit"><b>1청</b><div class="p">성효창 목사</div><div class="c">셀리더 17명</div></div>
+          <div class="unit"><b>2청</b><div class="p">황이삭 목사</div><div class="c">셀리더 15명</div></div>
+          <div class="unit"><b>3청</b><div class="p">박지훈 목사</div><div class="c">셀리더 15명</div></div>
+          <div class="unit"><b>4청</b><div class="p">박지훈 목사</div><div class="c"><span class="need">셀리더 수급</span></div></div>
+          <div class="unit"><b>글로벌셀</b><div class="p">박예린 전도사</div><div class="c"><span class="need">셀 정보 수급</span></div></div>
+        </div>
+      </div>
+      <div class="grid g2" style="margin-top:56px">
+        <div class="card"><h3>청(공동체)</h3><p style="margin:0;color:var(--ink2)">연령대별로 나뉜 공동체입니다. 청마다 담당 교역자가 있고, 셀리더가 셀(소그룹)을 섬깁니다. <span class="need">청별 연령 기준 수급</span></p></div>
+        <div class="card"><h3>셀(소그룹)</h3><p style="margin:0;color:var(--ink2)">새로 온 청년은 새가족 교육 뒤 연령별 팀과 셀로 연결됩니다.</p><p style="margin:10px 0 0"><a class="more" href="#events">새가족 안내 →</a></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 섬기는 이들 ===== -->
+<section class="page" id="p-staff" data-route="staff">
+  <div class="page-head"><div class="wrap"><div class="crumb">소개</div><h1>섬기는 이들</h1><p>청년공동체를 섬기는 분들입니다.</p></div></div>
+  <div class="subnav"><div class="wrap"><a href="#about">청년공동체 소개</a><a href="#org">구성</a><a href="#staff" class="on">섬기는 이들</a></div></div>
+  <div class="sec">
+    <div class="wrap">
+      <div class="staff">
+        <div class="k">담임목사</div><div class="people"><span class="person"><span class="av">사진</span>이기용<small>목사</small></span></div>
+        <div class="k">담당교역자</div><div class="people">
+          <span class="person"><span class="av">사진</span>박지훈<small>목사 · 3·4청</small></span>
+          <span class="person"><span class="av">사진</span>황이삭<small>목사 · 2청</small></span>
+          <span class="person"><span class="av">사진</span>성효창<small>목사 · 1청</small></span>
+          <span class="person"><span class="av">사진</span>박예린<small>전도사 · 글로벌, 상담</small></span></div>
+        <div class="k">청년공동체 멘토단</div><div>
+          <p style="margin:0 0 8px"><b>위원장</b> 신삼재 장로 &nbsp; <b>부위원장</b> 김민석 안수집사, 전준수 안수집사</p>
+          <p style="margin:0 0 8px"><b>부장</b> 조영중 안수집사</p>
+          <p style="margin:0 0 8px"><b>부감</b> 정재우 안수집사, 이석진 안수집사, 전병원 권사</p>
+          <p style="margin:0"><b>지도권사</b> 윤혜숙A 권사, 손혜진A 권사, 오효열 권사</p></div>
+        <div class="k">임원</div><div><p style="margin:0"><b>행정간사</b> 차선화 &nbsp; <b>총무</b> 유예현 &nbsp; <b>부총무</b> 김주찬</p></div>
+        <div class="k">셀리더</div><div><p style="margin:0">1청 17명 · 2청 15명 · 3청 15명 · 4청 <span class="need">수급</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 예배 안내 ===== -->
+<section class="page" id="p-worship" data-route="worship">
+  <div class="page-head"><div class="wrap"><div class="crumb">예배</div><h1>예배 안내</h1><p>Worship &amp; Praise. 함께 예배하는 자리로 초대합니다.</p></div></div>
+  <div class="subnav"><div class="wrap"><a href="#worship" class="on">예배 안내</a><a href="#bulletin">주보</a></div></div>
+  <div class="sec">
+    <div class="wrap">
+      <span class="eyebrow">Worship Times</span><h2 class="h-sec">예배와 기도회</h2>
+      <table class="t" style="margin-top:14px">
+        <thead><tr><th>구분</th><th>시간</th><th>장소</th></tr></thead>
+        <tbody>
+          <tr><td><b>주일 청년예배</b></td><td><span class="need">시간 수급</span></td><td>2층 대성전</td></tr>
+          <tr><td><b>주일기도회</b></td><td>매 주일 오후 12:50-13:10</td><td>2층 대성전</td></tr>
+          <tr><td><b>청년공동체 새벽예배</b></td><td>월-금 오전 5:00</td><td><span class="need">장소 확인</span></td></tr>
+          <tr><td><b>청년공동체 오전기도회</b></td><td>토 오전 9:00 (12/12)</td><td>2층 대성전</td></tr>
+          <tr><td><b>청년공동체 저녁기도회</b></td><td>월·화·목·토 저녁 7:00 (12/7 주간 기준)</td><td>2층 대성전</td></tr>
+          <tr><td><b>청년 전도모임</b></td><td>매주 토 오후 2:00-5:00</td><td>5층 502호</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px;color:var(--mute)">장소와 시간이 바뀌면 미리 공지합니다.</p>
+    </div>
+  </div>
+  <div class="sec gray">
+    <div class="wrap word">
+      <button class="video" style="width:100%;border:0" onclick="openModal('m-video')" aria-label="예배 영상 재생"><span class="play">▶</span><small>유튜브 채널 최신 예배 영상 자동 연동</small></button>
+      <div><span class="eyebrow">Watch</span><h2 class="h-sec">예배 영상</h2><p class="lead">지난 예배와 말씀을 유튜브에서 다시 볼 수 있습니다.</p><a class="btn" href="#media" style="margin-top:12px">영상 전체 보기</a></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="wrap grid g2" style="gap:48px">
+      <div>
+        <span class="eyebrow">This Week · 12/6</span><h2 class="h-sec">예배 순서</h2>
+        <p style="font-size:13px;color:var(--mute);margin:0 0 12px"><span style="color:var(--pink)">*</span> 표시는 일어나 주시기 바랍니다.</p>
+        <div class="order">
+          <div class="r"><span class="st">*</span><span class="n">경배와찬양</span><span class="who">다같이</span><span class="what songs">기뻐하며 경배하세<br>천사들의 노래가<br>마지막 날에<br>샬롬<br>주 사랑이 나를 숨쉬게 해<br>전심으로</span></div>
+          <div class="r"><span></span><span class="n">대표기도</span><span class="who">셀리더 <span class="need">소속 청 수급</span></span><span class="what"></span></div>
+          <div class="r"><span></span><span class="n">영상광고</span><span class="who"></span><span class="what"></span></div>
+          <div class="r"><span></span><span class="n">말씀봉독</span><span class="who">박지훈 목사</span><span class="what">고린도후서 6장 14절-7장 1절 (신 p.292)</span></div>
+          <div class="r"><span></span><span class="n">말씀선포</span><span class="who">박지훈 목사</span><span class="what"><b>누구와 함께할 것인가?</b></span></div>
+          <div class="r"><span></span><span class="n">축도</span><span class="who">다같이</span><span class="what"></span></div>
+          <div class="r"><span class="st">*</span><span class="n">결단찬양</span><span class="who">다같이</span><span class="what"></span></div>
+          <div class="r"><span class="st">*</span><span class="n">결단기도</span><span class="who"></span><span class="what"></span></div>
+        </div>
+        <p style="margin-top:14px;font-size:14px;color:var(--ink2)"><b>다음 주 예배 섬김</b> 대표기도 셀리더 · 예배안내 2청</p>
+      </div>
+      <div>
+        <span class="eyebrow">Offering</span><h2 class="h-sec">온라인 헌금 안내</h2>
+        <div class="card" style="margin-top:14px">
+          <p style="margin:0;color:var(--pink);font-weight:700">입금하기 전, 계좌번호를 꼭 확인해 주세요.</p>
+          <table class="t" style="margin-top:10px">
+            <tr><th>일반헌금</th><td>우리은행 1005-702-772247<br><small>예금주: 기독교대한성결교회 신길교회</small></td><td><button class="btn line" style="padding:6px 12px;font-size:13px" onclick="copyAcc(this,'1005-702-772247')">복사</button></td></tr>
+            <tr><th>건축헌금</th><td>우리은행 1005-102-772257<br><small>예금주: 기독교대한성결교회 신길교회</small></td><td><button class="btn line" style="padding:6px 12px;font-size:13px" onclick="copyAcc(this,'1005-102-772257')">복사</button></td></tr>
+          </table>
+          <p style="margin:16px 0 6px;font-weight:700">입금할 때 '이름/생년/헌금종류'를 순서대로 적어 주세요.</p>
+          <p style="margin:0;font-size:14px;color:var(--ink2)">십일조: 십 · 예배헌금: 예 · 감사헌금: 감 · 선교헌금: 선 · 장학헌금: 장 · 목적헌금: 목</p>
+          <p style="margin:6px 0 0;font-size:14px;color:var(--mute)">예) 홍길동95십 / 홍길동95예 / 홍길동95감</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 주보 ===== -->
+<section class="page" id="p-bulletin" data-route="bulletin">
+  <div class="page-head"><div class="wrap"><div class="crumb">예배</div><h1>주보</h1><p>매주 주보를 웹에서 이미지로 봅니다.</p></div></div>
+  <div class="subnav"><div class="wrap"><a href="#worship">예배 안내</a><a href="#bulletin" class="on">주보</a></div></div>
+  <div class="sec">
+    <div class="wrap bul-list">
+      <div>
+        <a class="bul-week on" href="#bulletin"><b>2026년 12월 6일</b><small>성탄 전 첫째 주 · 5쪽</small></a>
+        <a class="bul-week" href="#bulletin"><b>2026년 11월 29일</b><small>예시 · 5쪽</small></a>
+        <a class="bul-week" href="#bulletin"><b>2026년 11월 22일</b><small>예시 · 5쪽</small></a>
+        <p style="font-size:13px;color:var(--mute)">지난 주보는 월별로 모아 봅니다.</p>
+      </div>
+      <div>
+        <h2 style="font-size:24px;margin-bottom:16px">2026년 12월 6일 주보</h2>
+        <div class="pages" id="pages"></div>
+        <p style="font-size:13px;color:var(--mute);margin-top:14px">쪽을 누르면 크게 봅니다. 개인 이름이 있는 칸(군파송 현황, 새가족 등록자, 셀리더)은 가린 이미지를 올립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 교육/행사 ===== -->
+<section class="page" id="p-events" data-route="events">
+  <div class="page-head"><div class="wrap"><div class="crumb">함께하기</div><h1>교육/행사 안내</h1><p>새가족 교육과 청년공동체 행사를 안내합니다.</p></div></div>
+  <div class="subnav"><div class="wrap"><a href="#events" class="on">교육/행사 안내</a><a href="#ministry">사역팀 안내</a><a href="#contact">문의</a></div></div>
+  <div class="sec">
+    <div class="wrap">
+      <span class="eyebrow">Welcome</span><h2 class="h-sec">새가족 환영 및 교육 안내</h2>
+      <p class="lead">신길교회에 오신 여러분을 진심으로 환영하고 축복합니다. 주일에 2층 안내데스크를 방문하시면 새가족 교육과 교회 생활을 자세히 안내받을 수 있습니다.</p>
+      <div class="flow" style="margin-top:28px">
+        <div class="step"><span class="no">1</span><h4>교회 출석</h4><p>주일 예배에 함께합니다.</p></div>
+        <div class="step"><span class="no">2</span><h4>새가족 등록</h4><p>카드 작성, 새가족실 환영, 담임목사님과 사진 촬영, 4주 교육 안내, 바나바 연결</p></div>
+        <div class="step"><span class="no">3</span><h4>4주 새가족 성경공부</h4><p>연령별 팀 연결, 공동체와 목장 연결, 심방, 엽서 발송</p></div>
+        <div class="step"><span class="no">4</span><h4>1:1 양육 8주 성경공부</h4><p>선택 과정</p></div>
+        <div class="step"><span class="no">5</span><h4>특강 및 본당 수료인사</h4><p>매 다섯째 주</p></div>
+        <div class="step"><span class="no">6</span><h4>수료자 오찬 (상·하반기)</h4><p>정착 재확인, 담임목사님과 오찬</p></div>
+        <div class="step"><span class="no">7</span><h4>4주 세례교육 (상·하반기)</h4><p>담당 부교역자 3주 교육, 마지막 주 담임목사님 세례문답 교육</p></div>
+        <div class="step"><span class="no">8</span><h4>교회 리더십</h4><p>목장 리더, 남·여전도회 팀 리더, 위원회 리더</p></div>
+      </div>
+      <div class="grid g2" style="margin-top:28px">
+        <div class="card">
+          <h3>4주 새가족 교육</h3>
+          <table class="t">
+            <tr><th>시간</th><td>주일 오후 3:00</td></tr>
+            <tr><th>장소</th><td>2층 새가족 환영실 및 교육실</td></tr>
+            <tr><th>1주</th><td>첫 번째 만남: ○○○님은 소중한 분입니다.</td></tr>
+            <tr><th>2주</th><td>두 번째 만남: 나는 죄인입니다.</td></tr>
+            <tr><th>3주</th><td>세 번째 만남: 죄를 어떻게 해결해야 할까요?</td></tr>
+            <tr><th>4주</th><td>네 번째 만남: 하나님의 사람, ○○○님 축하합니다!</td></tr>
+          </table>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <h3>2026년 새가족 정착 현황 <small style="font-size:13px;color:var(--mute);font-weight:500">26.11.29 기준</small></h3>
+            <div class="stat" style="margin-top:12px">
+              <div class="s"><b>188</b><span>총 누계(명)</span></div>
+              <div class="s"><b>113</b><span>전도로 등록</span></div>
+              <div class="s"><b>75</b><span>스스로 등록</span></div>
+            </div>
+            <p style="font-size:13px;color:var(--mute);margin:12px 0 0">등록을 원하시면 2층 로비 교역자에게 문의해 주세요.</p>
+          </div>
+          <div class="card" style="background:var(--blue-soft);border-color:transparent">
+            <span class="tag blue">DUNA-MEETING</span>
+            <h3 style="margin-top:10px">교역자 심방</h3>
+            <p style="margin:0;color:var(--ink2)">카톡도, 회사 앞 카페도 좋습니다. 편한 시간과 장소에서 부담 없이 신청하세요. 신앙, 결혼, 연애, 진로, 이직 등 무엇이든 이야기합니다.</p>
+            <a class="btn" href="#contact" style="margin-top:14px">심방 신청</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec gray">
+    <div class="wrap">
+      <span class="eyebrow">Events</span><h2 class="h-sec">행사 안내</h2>
+      <div class="grid g2" style="margin-top:14px" id="eventlist"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 사역팀 ===== -->
+<section class="page" id="p-ministry" data-route="ministry">
+  <div class="page-head"><div class="wrap"><div class="crumb">함께하기</div><h1>사역팀 안내</h1><p>5개 사역, 9개 팀이 청년공동체를 섬깁니다.</p></div></div>
+  <div class="subnav"><div class="wrap"><a href="#events">교육/행사 안내</a><a href="#ministry" class="on">사역팀 안내</a><a href="#contact">문의</a></div></div>
+  <div class="sec">
+    <div class="wrap grid g3">
+      <div class="min"><div class="cat">행정총괄</div><h3>행정·개발</h3><div class="team"><b>행정팀</b><span>팀 소개 수급</span></div><div class="team"><b>디벨로퍼(개발팀)</b><span>팀 소개 수급</span></div></div>
+      <div class="min"><div class="cat">예배사역</div><h3>예배</h3><div class="team"><b>경배팀</b><span>팀 소개 수급</span></div><div class="team"><b>기도팀</b><span>Prayers with YOU</span></div><div class="team"><b>영상팀</b><span>팀 소개 수급</span></div></div>
+      <div class="min"><div class="cat">문화사역</div><h3>문화</h3><div class="team"><b>V.O.S (중창단)</b><span>팀 소개 수급</span></div><div class="team"><b>디자인팀</b><span>팀 소개 수급</span></div></div>
+      <div class="min"><div class="cat">선교사역</div><h3>선교</h3><div class="team"><b>전도팀</b><span>매주 토 전도모임</span></div></div>
+      <div class="min"><div class="cat">섬김사역</div><h3>섬김</h3><div class="team"><b>새가족팀</b><span>새가족 환영·정착</span></div></div>
+      <div class="min" style="background:var(--ink);color:#fff;border-color:var(--ink)"><div class="cat">Join</div><h3>사역팀 지원</h3><p style="color:#bbb;margin:0 0 16px">관심 있는 팀을 골라 문의해 주세요.</p><a class="btn pink" href="#contact">지원 문의</a></div>
+    </div>
+  </div>
+  <div class="sec gray">
+    <div class="wrap grid g2" style="gap:40px">
+      <div>
+        <span class="eyebrow">Mission</span><h2 class="h-sec">청년공동체 후원 선교지</h2>
+        <p class="lead">청년공동체가 물질과 기도로 후원하는 선교지입니다. 선교사님들을 위해 계속 기도해 주세요.</p>
+        <table class="t" style="background:#fff;border-radius:12px;margin-top:14px">
+          <tr><th>대만</th><td>김현철, 정위룬 선교사님</td></tr>
+          <tr><th>필리핀</th><td>전명근, 권순자 선교사님</td></tr>
+          <tr><th>네팔</th><td>방창인, 이정희 선교사님</td></tr>
+          <tr><th>일본</th><td>권윤일, 다케다키쿠코 선교사님</td></tr>
+          <tr><th>캄보디아</th><td>김응수, 조은혜 선교사님</td></tr>
+          <tr><th>캄보디아</th><td>방명진 선교사님</td></tr>
+        </table>
+      </div>
+      <div>
+        <span class="eyebrow">Military</span><h2 class="h-sec">군파송 현황</h2>
+        <p class="lead">나라를 지키는 청년들을 위해 기도해 주세요.</p>
+        <div class="stat" style="margin-top:14px">
+          <div class="s"><b>16</b><span>군 복무 중(명)</span></div>
+          <div class="s"><b>3</b><span>장교 복무</span></div>
+          <div class="s"><b>2</b><span>부사관 복무</span></div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 사진/영상 ===== -->
+<section class="page" id="p-media" data-route="media">
+  <div class="page-head"><div class="wrap"><div class="crumb">사진/영상</div><h1>사진/영상</h1><p>예배와 공동체의 순간을 모았습니다.</p></div></div>
+  <div class="sec">
+    <div class="wrap">
+      <div class="filters" id="filters"><button class="on" data-f="all">전체</button><button data-f="video">예배 영상</button><button data-f="event">행사</button><button data-f="cell">셀</button><button data-f="mission">선교·전도</button></div>
+      <div class="gal" id="gal"></div>
+      <p style="font-size:13px;color:var(--mute);margin-top:14px">예배 영상은 유튜브 채널에서, 사진은 영상팀·디자인팀이 앨범 단위로 올립니다. <span class="need">유튜브 채널 주소 수급</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 문의 ===== -->
+<section class="page" id="p-contact" data-route="contact">
+  <div class="page-head"><div class="wrap"><div class="crumb">함께하기</div><h1>문의</h1><p>궁금한 점은 카카오톡으로 편하게 물어보세요.</p></div></div>
+  <div class="subnav"><div class="wrap"><a href="#events">교육/행사 안내</a><a href="#ministry">사역팀 안내</a><a href="#contact" class="on">문의</a></div></div>
+  <div class="sec">
+    <div class="wrap">
+      <div class="kakao">
+        <div><h3>카카오톡 채널로 문의하기</h3><p style="margin:6px 0 0">새가족 등록, 셀 배정, 사역팀 지원, 심방 신청을 1:1 채팅으로 받습니다.</p></div>
+        <a class="btn" href="#contact" onclick="alert('프로토타입: 카카오톡 채널 1:1 채팅으로 연결됩니다.');return false">카톡 채널 열기</a>
+      </div>
+      <div class="grid g2" style="margin-top:28px;gap:28px">
+        <div class="card">
+          <span class="eyebrow">Prayers with YOU</span>
+          <h3 style="margin-top:8px">기도제목 보내기</h3>
+          <p style="color:var(--ink2);margin:0">두나미스 청년들의 기도제목을 받아 기도팀이 함께 기도합니다. 12월 주제는 '우울과 외로움 가운데 있는 청년들을 위한 기도'입니다.</p>
+          <form class="form" onsubmit="alert('프로토타입: 기도팀에 전달됩니다.');return false">
+            <label>구분</label>
+            <div class="radio"><label><input type="radio" name="k" checked> 주제별 기도</label><label><input type="radio" name="k"> 긴급 기도</label></div>
+            <label for="pn">이름 (선택)</label><input id="pn" placeholder="익명도 괜찮습니다">
+            <label for="pc">기도제목</label><textarea id="pc"></textarea>
+            <button class="btn pink" style="margin-top:16px">보내기</button>
+          </form>
+        </div>
+        <div class="card">
+          <span class="eyebrow">DUNA-MEETING</span>
+          <h3 style="margin-top:8px">교역자 심방 신청</h3>
+          <form class="form" onsubmit="alert('프로토타입: 담당 교역자에게 전달됩니다.');return false">
+            <label for="mn">이름</label><input id="mn">
+            <label for="mt">연락처</label><input id="mt" placeholder="010-0000-0000">
+            <label for="ms">이야기하고 싶은 주제</label>
+            <select id="ms"><option>신앙</option><option>결혼</option><option>연애</option><option>진로</option><option>이직</option><option>기타</option></select>
+            <label for="mp">편한 시간과 장소</label><input id="mp" placeholder="예) 평일 저녁, 회사 앞 카페">
+            <label style="font-weight:500;display:flex;gap:8px;align-items:center"><input type="checkbox" style="width:auto"> 개인정보 수집·이용에 동의합니다 (필수)</label>
+            <button class="btn" style="margin-top:12px">신청하기</button>
+          </form>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--mute);margin-top:18px">광고 사항 문의는 청년공동체 교역자나 셀리더에게 해 주세요.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><b style="color:#fff;font-size:18px;letter-spacing:.04em">DUNAMIS</b><p style="margin:8px 0 0">신길교회 두나미스 청년공동체<br>기독교대한성결교회 신길교회 · 주소 <span class="need">확인</span></p></div>
+      <div><h5>소개</h5><a href="#about">청년공동체 소개</a><a href="#org">구성</a><a href="#staff">섬기는 이들</a></div>
+      <div><h5>예배</h5><a href="#worship">예배 안내</a><a href="#bulletin">주보</a><a href="#media">사진/영상</a></div>
+      <div><h5>함께하기</h5><a href="#events">교육/행사 안내</a><a href="#ministry">사역팀 안내</a><a href="#contact">문의</a></div>
+    </div>
+    <div class="copy">© 2026 신길교회 청년공동체. 프로토타입 화면이며 실제 서비스가 아닙니다.</div>
+  </div>
+</footer>
+
+<!-- 팝업: 영상 -->
+<div class="modal" id="m-video" role="dialog" aria-label="예배 영상"><div class="box"><div class="mh"><b>예배 영상</b><button onclick="closeModal('m-video')" aria-label="닫기">×</button></div><div class="mb"><div class="video"><span class="play">▶</span><small>유튜브 임베드 자리 · 12/6 「누구와 함께할 것인가?」</small></div></div></div></div>
+<!-- 팝업: 주보 뷰어 -->
+<div class="modal" id="m-bul" role="dialog" aria-label="주보 크게 보기"><div class="box"><div class="mh"><b id="bul-title">주보</b><button onclick="closeModal('m-bul')" aria-label="닫기">×</button></div><div class="mb"><div class="viewer"><button class="nav" onclick="bulGo(-1)" aria-label="이전 쪽">‹</button><div class="ph pgbig" id="bul-body"></div><button class="nav" onclick="bulGo(1)" aria-label="다음 쪽">›</button></div></div></div></div>
+<!-- 팝업: 소식 -->
+<div class="modal" id="m-news" role="dialog" aria-label="소식 상세"><div class="box" style="max-width:640px"><div class="mh"><b>DUNA NEWS</b><button onclick="closeModal('m-news')" aria-label="닫기">×</button></div><div class="mb" id="news-body"></div></div></div>
+<!-- 팝업: 사진 -->
+<div class="modal" id="m-photo" role="dialog" aria-label="사진 크게 보기"><div class="box"><div class="mh"><b id="ph-title">사진</b><button onclick="closeModal('m-photo')" aria-label="닫기">×</button></div><div class="mb"><div class="ph" style="aspect-ratio:3/2">앨범 사진 크게 보기 (좌우로 넘김)</div></div></div></div>
+
+<script>
+const ROUTES=['home','about','org','staff','worship','bulletin','events','ministry','media','contact'];
+const GROUP={about:'about',org:'about',staff:'about',worship:'worship',bulletin:'worship',events:'connect',ministry:'connect',contact:'connect',media:'media'};
+function route(){
+  let r=(location.hash||'#home').slice(1); if(!ROUTES.includes(r)) r='home';
+  document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('on',s.dataset.route===r));
+  document.querySelectorAll('nav.menu .grp>a').forEach(a=>a.classList.toggle('on',a.dataset.g===GROUP[r]));
+  document.querySelectorAll('nav.menu .sub a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));
+  mm(false); window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+function mm(o){document.getElementById('mmenu').classList.toggle('open',o)}
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'))});
+
+/* 주간 일정 (12/6 주보 WEEKLY SCHEDULE) */
+const D='청년공동체 새벽예배 5:00AM', E='청년공동체 저녁기도회 7:00PM';
+const WEEK=[['6','SUN',[]],['7','MON',[['dawn',D],['eve',E]]],['8','TUE',[['dawn',D],['eve',E]]],['9','WED',[['dawn',D]]],['10','THU',[['dawn',D],['eve',E]]],['11','FRI',[['dawn',D]]],['12','SAT',[['dawn','청년공동체 오전기도회 9:00AM'],['eve',E]]]];
+document.getElementById('week').innerHTML=WEEK.map(([d,w,evs])=>`<div class="day ${w==='SUN'?'sun':''}"><div class="d">${d}</div><div class="w">${w}</div>${evs.map(([c,t])=>`<span class="ev ${c}">${t}</span>`).join('')}${w==='SUN'?'<span class="ev fix">주일기도회 12:50</span>':''}</div>`).join('')+
+ `<div class="fixed-wrap"><div class="fixed-box" style="height:100%"><b style="font-size:13px;color:var(--mute)">매주 고정 일정</b><p style="margin:8px 0 4px;font-weight:700">주일기도회</p><p style="margin:0;font-size:13px">매 주일 12:50-13:10<br>2층 대성전</p><p style="margin:10px 0 4px;font-weight:700">청년 전도모임</p><p style="margin:0;font-size:13px">매주 토 14:00-17:00<br>5층 502호</p></div></div>`;
+
+/* 소식 */
+const NEWS=[
+ ['교회 소식','한국교회총연합 제10회 대표회장 취임','한국교회총연합 제10회 대표회장으로 추대되신 이기용 담임목사님께서 대표회장에 취임하셨습니다. 한국교회를 섬기시는 담임목사님을 위해 청년들의 많은 기도와 중보 바랍니다.'],
+ ['행사','가족·이웃 초청 성탄절 연합예배','가족과 이웃을 초청하여 성탄의 기쁨을 나누며 예배드립니다. 참석하시는 모든 분께 작은 선물을 준비했습니다. 주변의 많은 분을 초청해 주세요.<br><br>· 일시: 12/25(금) 오전 11시<br>· 장소: 신길교회 2층 대성전'],
+ ['기도회','청년공동체 주관 저녁기도회','한 주간 새벽과 저녁을 하나님과 깊이 교제하는 시간으로 구별하여, 청년공동체와 교회를 위해 기도합니다. 많은 참석 바랍니다.<br><br>· 일시: 12/7(월)-12/12(토), 월-목 저녁 7시 / 토 오전 9시, 저녁 7시<br>· 장소: 신길교회 2층 대성전'],
+ ['공고','제76회 사무총회 공고','헌법 제46조 3항에 따라 제76회 사무총회를 개최합니다.<br><br>· 일시: 12/20(주일) 3부 예배 후<br>· 부득이하게 참석하지 못하시는 분은 안내에 따라 전자위임장(QR코드) 또는 간지로 드리는 수기위임장을 제출해 주세요.']
+];
+function openNews(i){const n=NEWS[i];document.getElementById('news-body').innerHTML=`<span class="tag">${n[0]}</span><h2 style="font-size:24px;margin:12px 0">${n[1]}</h2><p style="margin:0;color:var(--ink2)">${n[2]}</p>`;openModal('m-news')}
+document.getElementById('eventlist').innerHTML=NEWS.slice(1).concat([['기도','Prayers with YOU 12월 기도 주제','우울과 외로움 가운데 있는 청년들을 위한 기도. 기도가 필요한 청년은 주제별·긴급 기도제목을 보내 주세요.']]).map((n,i)=>`<div class="card"><span class="tag ${n[0]==='공고'?'gray':n[0]==='기도회'||n[0]==='기도'?'blue':''}">${n[0]}</span><h3 style="margin-top:10px">${n[1]}</h3><p style="margin:0;color:var(--ink2);font-size:15px">${n[2]}</p></div>`).join('');
+
+/* 주보 */
+const PAGES=[['1쪽','WORSHIP & PRAISE','예배 순서 · 온라인 헌금 안내'],['2쪽','SPECIAL NEWS','성탄절 · WEEKLY SCHEDULE'],['3쪽','MISSION','후원 선교지 · 군파송 · 섬기는 이들 · 사역팀'],['4쪽','새가족 안내','새가족 교육 · 정착 현황 · DUNA-MEETING'],['5쪽','DUNA NEWS','교회 소식 · Prayers with YOU']];
+let bi=0;
+document.getElementById('pages').innerHTML=PAGES.map((p,i)=>`<button class="pg" onclick="bulOpen(${i})" aria-label="${p[0]} 크게 보기"><b>${p[1]}</b><span class="bar p"></span><span class="bar"></span><span class="bar s"></span><span class="bar"></span><span class="bar s"></span><em>${p[0]}</em></button>`).join('');
+function bulOpen(i){bi=i;const p=PAGES[i];document.getElementById('bul-title').textContent=`2026년 12월 6일 주보 · ${p[0]} / 5`;document.getElementById('bul-body').innerHTML=`주보 이미지 ${p[0]}<br><b>${p[1]}</b><br>${p[2]}`;openModal('m-bul')}
+function bulGo(d){bulOpen((bi+d+PAGES.length)%PAGES.length)}
+
+/* 사진/영상 */
+const GAL=[['video','12/6 주일예배'],['event','저녁기도회 주간'],['cell','1청 셀 모임'],['mission','토요 전도모임'],['video','11/29 주일예배'],['event','추수감사 행사'],['cell','2청 셀 모임'],['mission','선교지 소식'],['event','청년 수련회'],['video','찬양 영상'],['cell','3청 셀 모임'],['event','새가족 수료 오찬']];
+const LABEL={video:'예배 영상',event:'행사',cell:'셀',mission:'선교·전도'};
+function drawGal(f){document.getElementById('gal').innerHTML=GAL.filter(g=>f==='all'||g[0]===f).map(g=>`<button class="it" onclick="${g[0]==='video'?"openModal('m-video')":`document.getElementById('ph-title').textContent='${g[1]}';openModal('m-photo')`}"><div class="ph">${g[0]==='video'?'▶ 영상':'사진'}</div><span>${LABEL[g[0]]} · ${g[1]}</span></button>`).join('')}
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));drawGal(b.dataset.f)});
+drawGal('all');
+
+function copyAcc(btn,v){navigator.clipboard&&navigator.clipboard.writeText(v);btn.textContent='복사됨';setTimeout(()=>btn.textContent='복사',1500)}
+route();
+</script>
+</body>
+</html>
