@@ -2,9 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>신길교회 청년부 홈페이지 화면설계서 V0.1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신길교회 청년부 홈페이지 화면설계서 V0.2</title>
 <style>
 :root{--ink:#1a1a1a;--ink2:#444;--mute:#777;--line:#d9d9d9;--soft:#f5f5f5;--pink:#d6407f;--need:#9a6a00;--needbg:#fff3cd}
 *{box-sizing:border-box}
@@ -59,7 +59,7 @@ td.c,th.c{text-align:center}
 
 <p class="meta">신길교회 두나미스 청년공동체</p>
 <h1>청년부 홈페이지 화면설계서</h1>
-<p class="meta">V0.1 · 2026-12-11 · 기준: 초기 기획안, 2026-12-06 주보 · 함께 보는 파일: 프로토타입 V0.1</p>
+<p class="meta">V0.2 · 2026-12-11 · 기준: 초기 기획안, 2026-12-06 주보 · 함께 보는 파일: 프로토타입 V0.2</p>
 
 <div class="note">기획안의 메뉴 9개에 12월 6일 주보 내용을 넣었습니다. 매주 바뀌는 내용(말씀, 예배 순서, 주간 일정, 소식, 주보)은 관리자가 한 번 입력하면 메인과 해당 화면에 함께 표시됩니다. <span class="need">수급</span> 표시는 주보에 없어 청년부에서 받아야 하는 내용입니다.</div>
 
@@ -129,7 +129,7 @@ td.c,th.c{text-align:center}
   <tr><td>2</td><td>하위 메뉴는 기획안 메뉴 이름 그대로 씁니다. 현재 화면은 분홍 바탕으로 표시합니다. 키보드 이동(Tab)으로도 펼칩니다.</td><td class="src">기획안</td><td class="upd">고정</td></tr>
   <tr><td>3</td><td>1024px 이하에서는 메뉴를 ☰ 버튼으로 접고, [카톡 문의]만 남깁니다.</td><td class="src">제안</td><td class="upd">고정</td></tr>
   <tr><td>4</td><td>전체 메뉴는 × 버튼이나 메뉴를 누르면 닫힙니다.</td><td class="src">제안</td><td class="upd">고정</td></tr>
-  <tr><td>5</td><td>교회 주소와 지도 링크를 넣습니다. <span class="need">주소 수급</span></td><td class="src">수급</td><td class="upd">고정</td></tr>
+  <tr><td>5</td><td>교회 주소(서울특별시 영등포구 영등포로 67가길 9 (우편번호 07318))와 지도 링크.</td><td class="src">청년부 답변</td><td class="upd">고정</td></tr>
   <tr><td>-</td><td>각 하위 화면은 검정 제목 영역과 같은 대메뉴의 하위 메뉴 탭(예: 청년공동체 소개 · 구성 · 섬기는 이들)을 위에 배치합니다.</td><td class="src">제안</td><td class="upd">고정</td></tr>
 </table></div></div></div>
 
@@ -146,10 +146,10 @@ td.c,th.c{text-align:center}
   <div class="bx dk"><span class="n">6</span>바로가기 3개: 주보 · 새가족 · 기도제목</div>
 </div><div class="desc"><table>
   <tr><th>#</th><th>항목</th><th>출처</th><th>갱신</th></tr>
-  <tr><td>1</td><td>첫 화면 위쪽 작은 표시(NEXT)에 다음 주일 청년예배까지 남은 시간을 보여 줍니다. [처음 오셨나요?]는 교육/행사 안내의 새가족 영역으로 이동합니다. <span class="need">청년예배 시간 수급</span></td><td class="src">레퍼런스, 주보 1쪽</td><td class="upd">고정</td></tr>
+  <tr><td>1</td><td>첫 화면 위쪽 작은 표시(NEXT)에 다음 주일 청년예배까지 남은 시간을 보여 줍니다. [처음 오셨나요?]는 교육/행사 안내의 새가족 영역으로 이동합니다. 기준 시각은 주일 오후 1:10.</td><td class="src">레퍼런스, 청년부 답변</td><td class="upd">고정</td></tr>
   <tr><td>2</td><td>이번 주 말씀: 「누구와 함께할 것인가?」, 고린도후서 6장 14절-7장 1절(신 p.292), 박지훈 목사. 영상을 누르면 POP-01. 영상은 유튜브 최신 영상을 자동으로 가져옵니다.</td><td class="src">주보 1쪽</td><td class="upd">매주</td></tr>
   <tr><td>3</td><td>특별 소식 1건을 크게 보여 줍니다. 12/6 기준: 성탄절은 교회 가는 날, 12월 25일(금) 오전 11시, 신길교회 대성전. 관리자가 이미지와 문구를 넣고, 없으면 영역을 숨깁니다.</td><td class="src">주보 2쪽</td><td class="upd">수시</td></tr>
-  <tr><td>4</td><td>새벽예배·오전기도회는 분홍, 저녁기도회는 파랑으로 표시합니다.<br>12/6-12/13: 월-금 새벽예배 5:00, 월·화·목 저녁기도회 7:00, 토 오전기도회 9:00·저녁기도회 7:00.<br>고정 일정: 주일기도회(매 주일 12:50-13:10, 2층 대성전), 청년 전도모임(매주 토 14:00-17:00, 5층 502호).<br>모바일은 2칸씩 줄바꿈합니다.</td><td class="src">주보 2쪽</td><td class="upd">매주</td></tr>
+  <tr><td>4</td><td>새벽예배·오전기도회는 분홍, 저녁기도회는 파랑으로 표시합니다.<br>12/6-12/13: 월-금 새벽예배 5:00, 월·화·목 저녁기도회 7:00, 토 오전기도회 9:00·저녁기도회 7:00. 저녁기도회는 정기 모임이 아니고 이 주간에만 열렸습니다.<br>고정 일정: 주일기도회(매 주일 12:50-13:10, 2층 대성전), 청년 전도모임(매주 토 14:00-17:00, 5층 502호).<br>모바일은 2칸씩 줄바꿈합니다.</td><td class="src">주보 2쪽</td><td class="upd">매주</td></tr>
   <tr><td>5</td><td>최근 소식 4건. 카드를 누르면 POP-03. 12/6 기준: 담임목사 한국교회총연합 대표회장 취임, 성탄절 연합예배, 청년공동체 주관 저녁기도회, 제76회 사무총회 공고.</td><td class="src">주보 5쪽</td><td class="upd">매주</td></tr>
   <tr><td>6</td><td>이번 주 주보(WSP-02), 새가족 안내(CON-01), 기도제목 보내기(CON-03)로 이동합니다. 기도제목 카드에는 그달 기도 주제를 보여 줍니다(12월: 우울과 외로움 가운데 있는 청년들).</td><td class="src">주보 4·5쪽</td><td class="upd">매월</td></tr>
 </table></div></div></div>
@@ -162,9 +162,9 @@ td.c,th.c{text-align:center}
 </div><div class="desc"><table>
   <tr><th>#</th><th>항목</th><th>출처</th><th>갱신</th></tr>
   <tr><td>1</td><td>청년공동체 단체 사진 1장. <span class="need">사진 수급</span></td><td class="src">수급</td><td class="upd">연 1회</td></tr>
-  <tr><td>2</td><td>공동체 이름(두나미스)의 뜻, 비전, 핵심 가치 3-4문장. 아래에 예배(주일 예배·새벽예배·저녁기도회), 공동체(1-4청, 글로벌셀), 사역(5개 사역 9개 팀) 3칸. <span class="need">소개 문구 수급</span></td><td class="src">주보 1-3쪽, 수급</td><td class="upd">연 1회</td></tr>
+  <tr><td>2</td><td>공동체 이름(두나미스)의 뜻, 비전, 핵심 가치 3-4문장. 아래에 예배(주일 예배·새벽예배·기도회), 공동체(1-4청, 글로벌셀), 사역(5개 사역 9개 팀) 3칸. <br>초안: 두나미스(DUNAMIS)는 헬라어로 「능력」이라는 뜻입니다. 성령의 능력을 받아 땅끝까지 증인이 되리라는 사도행전 1장 8절 말씀처럼, 하나님의 능력으로 살아가는 청년공동체가 되기를 소망합니다. 우리는 함께 예배하고, 함께 기도하고, 셀 안에서 서로의 삶을 나눕니다. 처음 오신 분도 편하게 오셔서 함께해 주세요. <span class="need">청년부 확인</span></td><td class="src">주보 1-3쪽, 에젤 초안</td><td class="upd">연 1회</td></tr>
   <tr><td>3</td><td>담임목사 이기용 목사, 한국교회총연합 제10회 대표회장.</td><td class="src">주보 3·5쪽</td><td class="upd">연 1회</td></tr>
-  <tr><td>4</td><td>신길교회 2층 대성전, 교회 주소·지도. <span class="need">주소 수급</span></td><td class="src">주보 2쪽, 수급</td><td class="upd">고정</td></tr>
+  <tr><td>4</td><td>신길교회 2층 대성전, 서울특별시 영등포구 영등포로 67가길 9 (우편번호 07318), 지도.</td><td class="src">주보 2쪽, 청년부 답변</td><td class="upd">고정</td></tr>
 </table></div></div></div>
 
 <!-- ABT-02 -->
@@ -178,7 +178,7 @@ td.c,th.c{text-align:center}
   <tr><th>#</th><th>항목</th><th>출처</th><th>갱신</th></tr>
   <tr><td>1</td><td>조직도 맨 위: 두나미스 청년공동체(위원장·멘토단·행정간사·총무).</td><td class="src">주보 3쪽</td><td class="upd">반기</td></tr>
   <tr><td>2</td><td>청마다 담당 교역자와 셀리더 인원. 1청 성효창 목사·셀리더 17명, 2청 황이삭 목사·15명, 3청 박지훈 목사·15명, 4청 박지훈 목사·<span class="need">셀리더 수급</span>, 글로벌셀 박예린 전도사·<span class="need">셀 정보 수급</span>. 모바일은 2칸씩 배치합니다.</td><td class="src">기획안 2, 주보 3쪽</td><td class="upd">반기</td></tr>
-  <tr><td>3</td><td>청(연령대별 공동체)과 셀(소그룹)의 뜻. 새가족이 어떻게 셀로 연결되는지 한 줄. <span class="need">청별 연령 기준 수급</span></td><td class="src">주보 4쪽, 수급</td><td class="upd">연 1회</td></tr>
+  <tr><td>3</td><td>청(연령대별 공동체)과 셀(소그룹)의 뜻. 새가족이 어떻게 셀로 연결되는지 한 줄. 청 배정 기준은 담당 목사님이 그때의 상황과 형편을 살펴 정하므로 연령 숫자는 적지 않습니다.</td><td class="src">주보 4쪽, 청년부 답변</td><td class="upd">연 1회</td></tr>
 </table></div></div></div>
 
 <!-- ABT-03 -->
@@ -206,9 +206,9 @@ td.c,th.c{text-align:center}
   <div class="row"><div class="bx tall"><span class="n">3</span>이번 주 예배 순서</div><div class="bx tall"><span class="n">4</span>온라인 헌금 안내 · [복사]</div></div>
 </div><div class="desc"><table>
   <tr><th>#</th><th>항목</th><th>출처</th><th>갱신</th></tr>
-  <tr><td>1</td><td>주일 청년예배 <span class="need">시간 수급</span>(2층 대성전), 주일기도회 매 주일 12:50-13:10(2층 대성전), 새벽예배 월-금 5:00 <span class="need">장소 확인</span>, 토 오전기도회 9:00, 저녁기도회 7:00(2층 대성전), 청년 전도모임 매주 토 14:00-17:00(5층 502호). "장소와 시간이 바뀌면 미리 공지" 문구.</td><td class="src">주보 2·5쪽</td><td class="upd">변동 시</td></tr>
-  <tr><td>2</td><td>유튜브 채널의 최신 예배 영상을 자동으로 보여 줍니다. 누르면 POP-01. <span class="need">유튜브 채널 주소 수급</span></td><td class="src">기획안 4</td><td class="upd">자동</td></tr>
-  <tr><td>3</td><td>WORSHIP &amp; PRAISE. * 표시는 일어서는 순서. 경배와찬양(다같이, 6곡: 기뻐하며 경배하세, 천사들의 노래가, 마지막 날에, 샬롬, 주 사랑이 나를 숨쉬게 해, 전심으로), 대표기도, 영상광고, 말씀봉독·말씀선포(박지훈 목사), 축도, 결단찬양, 결단기도. 다음 주 예배 섬김(대표기도, 예배안내 2청). 대표기도 리더는 이름 대신 소속 청으로 표시합니다. <span class="need">소속 청 수급</span></td><td class="src">주보 1쪽</td><td class="upd">매주</td></tr>
+  <tr><td>1</td><td>주일 청년예배 오후 1:10(2층 대성전), 주일기도회 매 주일 12:50-13:10(2층 대성전), 새벽예배 월-금 5:00(2층 대성전), 토 오전기도회 9:00, 저녁기도회는 정기 모임이 아니므로 기도 주간에만 소식과 주간 일정으로 안내(2층 대성전), 청년 전도모임 매주 토 14:00-17:00(5층 502호). "장소와 시간이 바뀌면 미리 공지" 문구.</td><td class="src">주보 2·5쪽</td><td class="upd">변동 시</td></tr>
+  <tr><td>2</td><td>유튜브 채널의 최신 예배 영상을 자동으로 보여 줍니다. 누르면 POP-01. 교회 유튜브 채널을 씁니다. <span class="need">채널 주소 수급</span></td><td class="src">기획안 4, 청년부 답변</td><td class="upd">자동</td></tr>
+  <tr><td>3</td><td>WORSHIP &amp; PRAISE. * 표시는 일어서는 순서. 경배와찬양(다같이, 6곡: 기뻐하며 경배하세, 천사들의 노래가, 마지막 날에, 샬롬, 주 사랑이 나를 숨쉬게 해, 전심으로), 대표기도, 영상광고, 말씀봉독·말씀선포(박지훈 목사), 축도, 결단찬양, 결단기도. 다음 주 예배 섬김(대표기도, 예배안내 2청). 대표기도 리더는 매주 바뀌고 주보로 미리 공지됩니다. 화면에는 이름 없이 「셀리더」로만 표시합니다.</td><td class="src">주보 1쪽</td><td class="upd">매주</td></tr>
   <tr><td>4</td><td>일반헌금 우리은행 1005-702-772247, 건축헌금 우리은행 1005-102-772257(예금주: 기독교대한성결교회 신길교회). [복사]를 누르면 계좌번호를 복사합니다. 입금자명 규칙: 이름/생년/헌금종류(십·예·감·선·장·목).</td><td class="src">주보 1쪽</td><td class="upd">고정</td></tr>
 </table></div></div></div>
 
@@ -289,7 +289,7 @@ td.c,th.c{text-align:center}
 <h2 id="s5">5. 주보 내용과 화면 대응표</h2>
 <table>
   <tr><th>주보 쪽</th><th>주보 내용</th><th>들어가는 화면</th><th>공개 방식</th></tr>
-  <tr><td class="c">1</td><td>WORSHIP &amp; PRAISE 예배 순서, 다음 주 예배 섬김</td><td>MAIN 2, WSP-01 3</td><td>대표기도 리더는 소속 청으로</td></tr>
+  <tr><td class="c">1</td><td>WORSHIP &amp; PRAISE 예배 순서, 다음 주 예배 섬김</td><td>MAIN 2, WSP-01 3</td><td>대표기도 리더는 「셀리더」로만</td></tr>
   <tr><td class="c">1</td><td>온라인 헌금 안내(계좌, 입금자명 규칙)</td><td>WSP-01 4</td><td>그대로</td></tr>
   <tr><td class="c">2</td><td>SPECIAL NEWS 성탄절</td><td>MAIN 3</td><td>그대로</td></tr>
   <tr><td class="c">2</td><td>WEEKLY SCHEDULE, 매주 고정 일정</td><td>MAIN 4, WSP-01 1</td><td>그대로</td></tr>
@@ -312,12 +312,13 @@ td.c,th.c{text-align:center}
   <tr><td>3</td><td>카톡 연계 방식(기획안 9).</td><td>카카오톡 채널(무료, 1:1 채팅, 여러 관리자가 함께 응답)을 권합니다. 오픈채팅은 담당자가 바뀌면 관리가 끊깁니다.</td><td>청년부</td></tr>
   <tr><td>4</td><td>매주 입력할 사람과 방법. 말씀, 예배 순서, 일정, 소식, 주보 이미지가 매주 바뀝니다.</td><td>행정간사 또는 디벨로퍼(개발팀)가 관리자 화면에 입력합니다. 주보를 올리는 날(예: 토요일)을 정합니다. 기도제목·심방 신청을 누가 확인하고 어떻게 알림을 받을지(카톡, 메일)도 함께 정합니다.</td><td>청년부</td></tr>
   <tr><td>5</td><td>제작·운영 방식(직접 개발, 홈페이지 제작 도구, 교회 홈페이지 하위 메뉴).</td><td>디벨로퍼(개발팀) 인원과 관리 부담을 보고 정합니다. 화면설계는 어느 방식이든 그대로 씁니다.</td><td>청년부</td></tr>
-  <tr><td>6</td><td>수급할 내용: 주일 청년예배 시간, 새벽예배 장소, 교회 주소, 소개 문구, 청별 연령 기준, 4청 셀리더, 글로벌셀 정보, 사역팀 소개, 교역자 사진, 유튜브 채널 주소, 대표기도 리더 소속 청, 수요일 저녁기도회 여부(주보 2쪽 일정표에는 없고 5쪽 소식에는 월-목으로 적혀 있음).</td><td>청년부 행정팀에 한 번에 요청합니다.</td><td>청년부</td></tr>
+  <tr><td>6</td><td>남은 수급: 4청 셀리더 인원, 글로벌셀 운영 정보, 사역팀 9개 팀 소개(한두 줄씩), 교역자 사진(게시 동의 포함), 교회 유튜브 채널 주소, 청년공동체 단체 사진. 소개 문구는 에젤 초안을 확인받습니다.</td><td>청년부 행정팀에 한 번에 요청합니다.</td><td>청년부</td></tr>
 </table>
 
 <h2 id="s7">7. 변경 이력</h2>
 <table>
   <tr><th>버전</th><th>날짜</th><th>내용</th></tr>
+  <tr><td>V0.2</td><td>2026-12-11</td><td>청년부 답변 반영: 주일 청년예배 오후 1:10, 새벽예배 2층 대성전, 저녁기도회는 기도 주간에만, 교회 주소, 청 배정 기준, 대표기도 표시, 교회 유튜브 채널. 소개 문구 초안 추가</td></tr>
   <tr><td>V0.1</td><td>2026-12-11</td><td>초안. 기획안 메뉴 9개에 12/6 주보 내용 반영, 개인정보 공개 기준 반영</td></tr>
 </table>
 
